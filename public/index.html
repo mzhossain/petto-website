@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petto: one home for pets and everyone who loves them</title>
+<meta name="description" content="Pet profiles, verified vets and a friendly local feed, together in one free app made for Bangladesh.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script>try{var t=localStorage.getItem("petto-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+html{background:#0B0B12}html[data-theme=light]{background:#F4F1EC}
+body{margin:0}
+a{color:var(--t-butter)}a:hover{color:var(--text)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.hd{font-family:'Inter Tight',sans-serif;font-weight:600;letter-spacing:-0.035em;line-height:1.02;margin:0;color:var(--text)}
+h1.hd,h2.hd,.serif{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-variation-settings:normal;letter-spacing:-0.01em;line-height:1.02}
+h1.hd span,h2.hd span{font-style:normal}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:12px;font:700 14px 'Inter',sans-serif;letter-spacing:.02em;text-transform:uppercase;text-decoration:none;border:1px solid transparent;cursor:pointer;box-sizing:border-box;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s}
+.btn:hover{transform:translateY(-2px)}.b-main{background:#FFE98A;color:#0B0B12}.b-main:hover{background:#fff;color:#0B0B12}
+.b-ghost{background:rgba(var(--fg),.06);color:var(--text);border-color:rgba(var(--fg),.14)}.b-ghost:hover{background:rgba(var(--fg),.12);color:var(--text)}
+.card{background:linear-gradient(160deg,var(--card-a),var(--card-b));border:1px solid rgba(var(--fg),.08);border-radius:32px;box-sizing:border-box;overflow:hidden;position:relative}
+.tag{display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(var(--fg),.08);color:var(--text4);font:600 11px 'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.phone{width:280px;height:580px;border-radius:44px;background:var(--deep);border:7px solid var(--frame);box-shadow:0 0 0 1px var(--frame2),0 40px 80px var(--phone-shadow);transition:background-color .5s,border-color .5s;box-sizing:border-box;overflow:hidden;font-family:'Inter',sans-serif;color:var(--text);flex-shrink:0;position:relative}
+.scr{position:absolute;inset:0;transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.step{transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.faq-a{display:grid;transition:grid-template-rows .6s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.biglogo{-webkit-mask:url(/assets/logo/petto-logo-white.svg) center/contain no-repeat;mask:url(/assets/logo/petto-logo-white.svg) center/contain no-repeat;background:linear-gradient(90deg,#C9B8FF 0 27%,#A8F0D1 27% 47%,#FFE98A 47% 60%,#FFC4A8 60% 71.7%,#FFB8DA 71.7% 100%);aspect-ratio:222/85;width:100%}
+.tile{position:absolute;width:164px;margin-left:-82px;border-radius:22px;overflow:hidden;background:var(--surf2);border:1px solid rgba(var(--fg),.08);box-sizing:border-box;box-shadow:0 20px 40px var(--shadow);animation-name:burst,bob;animation-timing-function:cubic-bezier(.16,1,.3,1),ease-in-out;animation-iteration-count:1,infinite;animation-direction:normal,alternate;animation-fill-mode:both,none;transition:left .9s cubic-bezier(.65,0,.35,1),top .9s cubic-bezier(.65,0,.35,1),height .9s cubic-bezier(.65,0,.35,1)}
+.heart{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;background:#FFB8DA;display:flex;align-items:center;justify-content:center;animation:pop 7s ease-in-out infinite both}
+.ring{position:absolute;left:50%;top:450px;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;border:1px solid rgba(201,184,255,.45);z-index:1;animation:ring 4.5s cubic-bezier(.2,.8,.2,1) infinite both}
+@keyframes burst{from{transform:translate(var(--dx),var(--dy)) scale(.1) rotate(var(--r));opacity:0}50%{opacity:1}to{transform:none;opacity:1}}@keyframes bob{to{translate:0 -10px}}
+@keyframes pan{from{transform:translateX(-60px)}to{transform:translateX(60px)}}@keyframes ring{from{transform:scale(.35);opacity:.7}to{transform:scale(2.8);opacity:0}}
+@keyframes pop{0%,72%,100%{transform:scale(0);opacity:0}78%{transform:scale(1.25);opacity:1}84%,94%{transform:scale(1);opacity:1}}@keyframes up{from{opacity:0;transform:translateY(180px) scale(.92)}}
+@keyframes left{to{transform:translateX(-50%)}}@keyframes floaty{50%{transform:translateY(-14px) rotate(4deg)}}
+.pan{animation:pan 18s ease-in-out 1.8s infinite alternate both}.rise{animation:up 1.2s cubic-bezier(.16,1,.3,1) both}.mq{animation:left 40s linear infinite}.floaty{animation:floaty 7s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.tile,.pan,.ring,.heart,.rise,.mq,.floaty{animation:none!important}}
+.pg,.phone{--bg:#0B0B12;--card-a:#1C1C28;--card-b:#13131C;--surf:#15151F;--surf2:#181822;--deep:#0E0E15;--text:#F5F4FA;--text2:#E5E3F0;--text3:#D9D6EE;--text4:#C9C7D9;--muted:#A3A1B5;--quiet:#8E8CA3;--fg:255,255,255;--nav:rgba(11,11,18,.72);--glass:rgba(21,21,31,.82);--shadow:rgba(0,0,0,.45);--t-lav:#C9B8FF;--t-mint:#A8F0D1;--t-butter:#FFE98A;--t-peach:#FFC4A8;--t-pink:#FFB8DA;--t-sky:#B5D8FF;--logo-grey:#9C9AB0;--frame:#2A2A36;--frame2:#3A3A48;--phone-shadow:rgba(0,0,0,.6)}
+.pg[data-theme=light],.pg[data-theme=light] .phone{--bg:#F4F1EC;--card-a:#FFFFFF;--card-b:#FFFFFF;--surf:#FFFFFF;--surf2:#F4F1F6;--deep:#FFFFFF;--text:#1A1722;--text2:#2A2733;--text3:#3A3644;--text4:#4B4757;--muted:#5C5868;--quiet:#6D6979;--fg:26,23,34;--nav:rgba(244,241,236,.82);--glass:rgba(255,255,255,.9);--shadow:rgba(60,44,100,.14);--t-lav:#5B3FD0;--t-mint:#0C7A52;--t-butter:#8A6400;--t-peach:#B04A1E;--t-pink:#A8326C;--t-sky:#2462A8;--logo-grey:#1A1722;--frame:#E9E5EE;--frame2:#D6D0DE;--phone-shadow:rgba(60,44,100,.22)}
+.pg[data-theme=light] .card{background:#FFFFFF;border-color:rgba(26,23,34,.07);box-shadow:0 1px 2px rgba(60,44,100,.04),0 12px 32px rgba(60,44,100,.07)}.pg[data-theme=light] .tag{background:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(26,23,34,.08)}.pg[data-theme=light] .b-ghost{background:#FFFFFF;border-color:rgba(26,23,34,.12)}.pg[data-theme=light] .tile{border-color:#FFFFFF;border-width:3px}.pg[data-theme=light] .ring{border-color:rgba(91,63,208,.25)}
+.pg{transition:background-color .5s,color .5s}.pg .logo-l{display:none}.pg[data-theme=light] .logo-l{display:block}.pg[data-theme=light] .logo-d{display:none}
+.pg[data-theme=light] .b-main{box-shadow:inset 0 0 0 1px rgba(23,21,31,.12)}.pg[data-theme=light] .b-main:hover{background:#FFDF5C}
+.nav-menu{display:none}.m-sheet{display:none}
+@media (max-width: 900px){.nav-links{display:none!important}.nav-menu{display:flex!important}.m-sheet{display:block}}
+h1.hd,h2.hd,h3.hd{text-wrap:balance}.step[data-on=false] .step-body{display:none}
+.pg[data-theme=light] .offer{filter:brightness(calc(1 - var(--c) * .05))!important}
+@media (max-width: 900px){
+.app-row{flex-direction:column!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;gap:16px!important;text-align:center}
+.app-copy{display:contents!important}.app-copy .tag{display:none}.app-copy h2{order:1;font-size:36px!important;margin-top:0!important}
+.app-phone{order:2;flex:0 0 auto!important;display:block!important;width:224px;height:464px;margin:0 auto}.app-phone .phone{transform:scale(.8);transform-origin:0 0}
+.app-copy ol{order:3;margin:6px 0 0!important;width:100%;max-width:420px}
+.step[data-on=false]{display:none!important}.step{display:block!important;padding:0!important;opacity:1!important;transform:none!important}
+.step > span{display:block;font-size:12px!important;letter-spacing:.12em;padding:0 0 6px!important}.step .hd{font-size:24px!important}.step div div{margin-left:auto!important;margin-right:auto!important}
+.app-glow{right:auto!important;left:50%;margin-left:-300px;width:600px!important;height:600px!important;margin-top:-330px!important}
+.vet-art{flex-basis:100%!important}
+}
+@media (max-width: 640px){
+.wrap{padding-left:20px;padding-right:20px}.nav-cta{display:none!important}header nav{min-height:64px!important;flex-wrap:nowrap!important}
+#top{padding-top:56px!important}#top h1{font-size:40px!important}
+.stage{height:600px!important;margin-top:12px!important}.stage-in{transform:scale(.66);transform-origin:50% 0;width:151.5%!important;left:-25.75%!important;height:909px!important}
+.grid-switch{right:50%!important;bottom:16px!important;transform:translateX(50%)}
+#offer{padding-top:56px!important}#offer > div{margin-top:36px!important;gap:24px!important}
+.offer{padding:26px!important;min-height:340px!important}.offer h3{font-size:30px!important}.offer p{font-size:16px!important}.offer-art{width:150px!important;height:150px!important;right:8px!important;top:8px!important}
+.app-sec{margin-top:72px!important}
+.app-row{flex-direction:column!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;gap:14px!important;text-align:center}
+.app-copy{display:contents!important}.app-copy .tag{display:none}
+.app-copy h2{order:1;font-size:30px!important;margin-top:0!important;line-height:1.05}
+.app-phone{order:2;flex:0 0 auto!important;display:block!important;width:185px!important;height:383px!important;margin:0 auto}
+.app-phone .phone{transform:scale(.66)!important;transform-origin:0 0}
+.app-copy ol{order:3;margin:6px 0 0!important;width:100%;max-width:340px}
+.step[data-on=false]{display:none!important}.step{display:block!important;padding:0!important;opacity:1!important;transform:none!important}
+.step > span{display:block;font-size:12px!important;letter-spacing:.12em;padding:0 0 6px!important}
+.step .hd{font-size:22px!important}.step div div{margin-left:auto!important;margin-right:auto!important}
+.app-glow{right:auto!important;left:50%;margin-left:-300px;width:600px!important;height:600px!important;margin-top:-330px!important}
+.sec{padding-top:88px!important}.vet-art{min-height:440px!important;flex-basis:100%!important;padding-bottom:72px!important}.vet-chip-a{left:0!important;top:8px!important}.vet-chip-b{right:0!important;bottom:0!important}
+.vstep{grid-template-columns:60px 1fr!important;padding:20px!important}.vstep .serif{font-size:48px!important}.vet-ticks{grid-template-columns:1fr!important}
+.faq-sec{gap:28px!important}.faq-head{position:static!important}.faq-p{padding-right:0!important;font-size:16px!important}.faq-q{padding:22px 0!important;font-size:20px!important}
+.foot{margin-top:96px!important}.foot-hello{text-align:left!important}
+}
+.pg[lang=bn],.pg[lang=bn] *:not(.phone):not(.phone *){font-family:'Inter','Hind Siliguri',sans-serif!important;letter-spacing:0!important}.pg[lang=bn] .hd:not(.phone *),.pg[lang=bn] .hd:not(.phone *) *{font-family:'Inter Tight','Hind Siliguri',sans-serif!important}.pg[lang=bn] h1.hd,.pg[lang=bn] h1.hd *,.pg[lang=bn] h2.hd,.pg[lang=bn] h2.hd *,.pg[lang=bn] .serif,.pg[lang=bn] .serif *{font-family:'DM Serif Display','Hind Siliguri',Georgia,serif!important}
+.pg[lang=ar],.pg[lang=ar] *:not(.phone):not(.phone *){font-family:'Inter','IBM Plex Sans Arabic',sans-serif!important;letter-spacing:0!important}.pg[lang=ar] .hd:not(.phone *),.pg[lang=ar] .hd:not(.phone *) *{font-family:'Inter Tight','IBM Plex Sans Arabic',sans-serif!important}.pg[lang=ar] h1.hd,.pg[lang=ar] h1.hd *,.pg[lang=ar] h2.hd,.pg[lang=ar] h2.hd *,.pg[lang=ar] .serif,.pg[lang=ar] .serif *{font-family:'DM Serif Display','IBM Plex Sans Arabic',Georgia,serif!important}
+.pg[lang=bn] .hd,.pg[lang=ar] .hd{line-height:1.28!important}.pg[lang=bn] h1.hd span,.pg[lang=bn] h2.hd span,.pg[lang=ar] h1.hd span,.pg[lang=ar] h2.hd span{font-style:normal}
+.phone{direction:ltr;text-align:left}.pg[dir=rtl] .faq-q{text-align:right!important}.pg[dir=rtl] .faq-p{padding:0 0 30px 72px!important}.pg[dir=rtl] .foot-hello{text-align:left!important}
+.pg[dir=rtl] .offer-art{right:auto!important;left:20px}.pg[dir=rtl] .mq{animation-direction:reverse}
+@media (max-width: 640px){.pg[dir=rtl] .faq-p{padding:0 0 22px 0!important}.pg[dir=rtl] .foot-hello{text-align:right!important}.pg[dir=rtl] .offer-art{left:8px!important}}
+@keyframes feedup{to{transform:translateY(-50%)}}.feed-track{animation:feedup 40s linear infinite}.feed-win:hover .feed-track{animation-play-state:paused}
+@media (prefers-reduced-motion: reduce){.feed-track{animation:none!important}}
+@media (max-width: 640px){.feed-row{gap:32px!important}.feed-win{height:520px!important;flex-basis:100%!important}.feed-points{grid-template-columns:1fr!important}}
+.pg section[id],.pg footer[id]{scroll-margin-top:72px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #FFE98A;outline-offset:3px}
+
+/* v2 hero: pet line-drawing backdrop */
+.doodles{position:absolute;left:0;right:0;top:0;height:1100px;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(#000 0,#000 30%,transparent 78%);mask-image:linear-gradient(#000 0,#000 30%,transparent 78%)}
+.doodles i{position:absolute;inset:-480px 0 0 0;display:block;background:rgb(var(--fg));opacity:.065;-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22480%22%20viewBox%3D%220%200%20480%20480%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.15%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cg%20transform%3D%22translate%2830%2040%29%20rotate%28-14%2012%2012%29%20scale%282.0%29%22%3E%3Cpath%20d%3D%22M12%2013.5c-2.6%200-5%202.4-5%204.6%200%201.6%201.3%202.4%202.7%202.4%201%200%201.5-.5%202.3-.5s1.3.5%202.3.5c1.4%200%202.7-.8%202.7-2.4%200-2.2-2.4-4.6-5-4.6z%22%2F%3E%3Cellipse%20cx%3D%227%22%20cy%3D%229.5%22%20rx%3D%221.7%22%20ry%3D%222.2%22%2F%3E%3Cellipse%20cx%3D%2210%22%20cy%3D%225.8%22%20rx%3D%221.7%22%20ry%3D%222.3%22%2F%3E%3Cellipse%20cx%3D%2214%22%20cy%3D%225.8%22%20rx%3D%221.7%22%20ry%3D%222.3%22%2F%3E%3Cellipse%20cx%3D%2217%22%20cy%3D%229.5%22%20rx%3D%221.7%22%20ry%3D%222.2%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28170%2022%29%20rotate%288%2012%2012%29%20scale%282.1%29%22%3E%3Cpath%20d%3D%22M5%2010V3.5l4%203c2-.7%204-.7%206%200l4-3V10c1.3%204.6-2%209.5-7%209.5S3.7%2014.6%205%2010z%22%2F%3E%3Cpath%20d%3D%22M9%2011.5v.6M15%2011.5v.6M12%2014.2l-.9.9M12%2014.2l.9.9M2.5%2013.5l4%20.6M2.8%2016.3l3.8-.9M21.5%2013.5l-4%20.6M21.2%2016.3l-3.8-.9%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28320%2050%29%20rotate%28-28%2012%2012%29%20scale%281.8%29%22%3E%3Cpath%20d%3D%22M8%2010.2h8M8%2013.8h8%22%2F%3E%3Ccircle%20cx%3D%226.2%22%20cy%3D%229.6%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%226.2%22%20cy%3D%2214.4%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2217.8%22%20cy%3D%229.6%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2217.8%22%20cy%3D%2214.4%22%20r%3D%222%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28405%20140%29%20rotate%2810%2012%2012%29%20scale%281.9%29%22%3E%3Cpath%20d%3D%22M4%2015c1.5-5%205-7%209-6.5%202.5.3%204.3%201.6%205%203.5h3l-3%202c-1%203-4%204.5-8%204C7.5%2017.8%205.4%2016.8%204%2015z%22%2F%3E%3Cpath%20d%3D%22M8.5%2013c2%20.2%203.8-.3%205-1.6%22%2F%3E%3Ccircle%20cx%3D%2215.2%22%20cy%3D%2211%22%20r%3D%22.5%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2895%20150%29%20rotate%2812%2012%2012%29%20scale%281.5%29%22%3E%3Cpath%20d%3D%22M12%2020C5.5%2015.6%203%2012.3%203%208.8%203%206.1%205.1%204%207.7%204c1.8%200%203.3.9%204.3%202.4C13%204.9%2014.5%204%2016.3%204%2018.9%204%2021%206.1%2021%208.8c0%203.5-2.5%206.8-9%2011.2z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28235%20150%29%20rotate%28-6%2012%2012%29%20scale%282.2%29%22%3E%3Cpath%20d%3D%22M7.2%208.3C8.4%206.6%2010%206%2012%206s3.6.6%204.8%202.3M7.2%208.3C5.6%209.6%206%2015.5%208%2017.6c1%201.1%202.4%201.9%204%201.9s3-.8%204-1.9c2-2.1%202.4-8%20.8-9.3%22%2F%3E%3Cpath%20d%3D%22M7.2%208.3C5%206%202.5%207.5%203%2011c.3%202%201.6%203%203%202.6M16.8%208.3C19%206%2021.5%207.5%2021%2011c-.3%202-1.6%203-3%202.6%22%2F%3E%3Cpath%20d%3D%22M10%2011.5v.6M14%2011.5v.6M11%2015h2l-1%201.2z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2840%20270%29%20rotate%28-10%2012%2012%29%20scale%281.9%29%22%3E%3Cpath%20d%3D%22M3%2012c3.5-5.5%209-6%2013%200-4%206-9.5%205.5-13%200z%22%2F%3E%3Cpath%20d%3D%22M16%2012l5-4v8z%22%2F%3E%3Ccircle%20cx%3D%227.3%22%20cy%3D%2211.2%22%20r%3D%22.6%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28150%20300%29%20rotate%2814%2012%2012%29%20scale%282.0%29%22%3E%3Cpath%20d%3D%22M6%203H5v5a4.5%204.5%200%200%200%209%200V3h-1%22%2F%3E%3Cpath%20d%3D%22M9.5%2012.5v2.5a4.5%204.5%200%200%200%209%200v-2%22%2F%3E%3Ccircle%20cx%3D%2218.5%22%20cy%3D%2211%22%20r%3D%222%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28300%20270%29%20rotate%2822%2012%2012%29%20scale%281.7%29%22%3E%3Cpath%20d%3D%22M12%2013.5c-2.6%200-5%202.4-5%204.6%200%201.6%201.3%202.4%202.7%202.4%201%200%201.5-.5%202.3-.5s1.3.5%202.3.5c1.4%200%202.7-.8%202.7-2.4%200-2.2-2.4-4.6-5-4.6z%22%2F%3E%3Cellipse%20cx%3D%227%22%20cy%3D%229.5%22%20rx%3D%221.7%22%20ry%3D%222.2%22%2F%3E%3Cellipse%20cx%3D%2210%22%20cy%3D%225.8%22%20rx%3D%221.7%22%20ry%3D%222.3%22%2F%3E%3Cellipse%20cx%3D%2214%22%20cy%3D%225.8%22%20rx%3D%221.7%22%20ry%3D%222.3%22%2F%3E%3Cellipse%20cx%3D%2217%22%20cy%3D%229.5%22%20rx%3D%221.7%22%20ry%3D%222.2%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28395%20330%29%20rotate%28-8%2012%2012%29%20scale%282.0%29%22%3E%3Cpath%20d%3D%22M9.8%209.6C8.6%206%208.2%202.5%209.4%202.5s2.2%203.5%202%207.1M14.2%209.6c1.2-3.6%201.6-7.1.4-7.1s-2.2%203.5-2%207.1%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2214.5%22%20r%3D%225.3%22%2F%3E%3Cpath%20d%3D%22M10.3%2014v.5M13.7%2014v.5M12%2016.4v.6%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2860%20395%29%20rotate%280%2012%2012%29%20scale%281.6%29%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%227.5%22%2F%3E%3Cpath%20d%3D%22M5.2%209c3.5%201.6%2010.1%201.6%2013.6%200M5.2%2015c3.5-1.6%2010.1-1.6%2013.6%200%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28235%20400%29%20rotate%28-6%2012%2012%29%20scale%281.9%29%22%3E%3Cpath%20d%3D%22M4%2011.5L12%205l8%206.5M6.5%209.8V19h11V9.8%22%2F%3E%3Cpath%20d%3D%22M10.5%2019v-3.2c0-.9.7-1.5%201.5-1.5s1.5.6%201.5%201.5V19%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28345%20430%29%20rotate%28-16%2012%2012%29%20scale%281.3%29%22%3E%3Cpath%20d%3D%22M12%2020C5.5%2015.6%203%2012.3%203%208.8%203%206.1%205.1%204%207.7%204c1.8%200%203.3.9%204.3%202.4C13%204.9%2014.5%204%2016.3%204%2018.9%204%2021%206.1%2021%208.8c0%203.5-2.5%206.8-9%2011.2z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28440%2020%29%20rotate%2830%2012%2012%29%20scale%281.4%29%22%3E%3Cpath%20d%3D%22M12%2013.5c-2.6%200-5%202.4-5%204.6%200%201.6%201.3%202.4%202.7%202.4%201%200%201.5-.5%202.3-.5s1.3.5%202.3.5c1.4%200%202.7-.8%202.7-2.4%200-2.2-2.4-4.6-5-4.6z%22%2F%3E%3Cellipse%20cx%3D%227%22%20cy%3D%229.5%22%20rx%3D%221.7%22%20ry%3D%222.2%22%2F%3E%3Cellipse%20cx%3D%2210%22%20cy%3D%225.8%22%20rx%3D%221.7%22%20ry%3D%222.3%22%2F%3E%3Cellipse%20cx%3D%2214%22%20cy%3D%225.8%22%20rx%3D%221.7%22%20ry%3D%222.3%22%2F%3E%3Cellipse%20cx%3D%2217%22%20cy%3D%229.5%22%20rx%3D%221.7%22%20ry%3D%222.2%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22480%22%20viewBox%3D%220%200%20480%20480%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.15%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cg%20transform%3D%22translate%2830%2040%29%20rotate%28-14%2012%2012%29%20scale%282.0%29%22%3E%3Cpath%20d%3D%22M12%2013.5c-2.6%200-5%202.4-5%204.6%200%201.6%201.3%202.4%202.7%202.4%201%200%201.5-.5%202.3-.5s1.3.5%202.3.5c1.4%200%202.7-.8%202.7-2.4%200-2.2-2.4-4.6-5-4.6z%22%2F%3E%3Cellipse%20cx%3D%227%22%20cy%3D%229.5%22%20rx%3D%221.7%22%20ry%3D%222.2%22%2F%3E%3Cellipse%20cx%3D%2210%22%20cy%3D%225.8%22%20rx%3D%221.7%22%20ry%3D%222.3%22%2F%3E%3Cellipse%20cx%3D%2214%22%20cy%3D%225.8%22%20rx%3D%221.7%22%20ry%3D%222.3%22%2F%3E%3Cellipse%20cx%3D%2217%22%20cy%3D%229.5%22%20rx%3D%221.7%22%20ry%3D%222.2%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28170%2022%29%20rotate%288%2012%2012%29%20scale%282.1%29%22%3E%3Cpath%20d%3D%22M5%2010V3.5l4%203c2-.7%204-.7%206%200l4-3V10c1.3%204.6-2%209.5-7%209.5S3.7%2014.6%205%2010z%22%2F%3E%3Cpath%20d%3D%22M9%2011.5v.6M15%2011.5v.6M12%2014.2l-.9.9M12%2014.2l.9.9M2.5%2013.5l4%20.6M2.8%2016.3l3.8-.9M21.5%2013.5l-4%20.6M21.2%2016.3l-3.8-.9%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28320%2050%29%20rotate%28-28%2012%2012%29%20scale%281.8%29%22%3E%3Cpath%20d%3D%22M8%2010.2h8M8%2013.8h8%22%2F%3E%3Ccircle%20cx%3D%226.2%22%20cy%3D%229.6%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%226.2%22%20cy%3D%2214.4%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2217.8%22%20cy%3D%229.6%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2217.8%22%20cy%3D%2214.4%22%20r%3D%222%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28405%20140%29%20rotate%2810%2012%2012%29%20scale%281.9%29%22%3E%3Cpath%20d%3D%22M4%2015c1.5-5%205-7%209-6.5%202.5.3%204.3%201.6%205%203.5h3l-3%202c-1%203-4%204.5-8%204C7.5%2017.8%205.4%2016.8%204%2015z%22%2F%3E%3Cpath%20d%3D%22M8.5%2013c2%20.2%203.8-.3%205-1.6%22%2F%3E%3Ccircle%20cx%3D%2215.2%22%20cy%3D%2211%22%20r%3D%22.5%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2895%20150%29%20rotate%2812%2012%2012%29%20scale%281.5%29%22%3E%3Cpath%20d%3D%22M12%2020C5.5%2015.6%203%2012.3%203%208.8%203%206.1%205.1%204%207.7%204c1.8%200%203.3.9%204.3%202.4C13%204.9%2014.5%204%2016.3%204%2018.9%204%2021%206.1%2021%208.8c0%203.5-2.5%206.8-9%2011.2z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28235%20150%29%20rotate%28-6%2012%2012%29%20scale%282.2%29%22%3E%3Cpath%20d%3D%22M7.2%208.3C8.4%206.6%2010%206%2012%206s3.6.6%204.8%202.3M7.2%208.3C5.6%209.6%206%2015.5%208%2017.6c1%201.1%202.4%201.9%204%201.9s3-.8%204-1.9c2-2.1%202.4-8%20.8-9.3%22%2F%3E%3Cpath%20d%3D%22M7.2%208.3C5%206%202.5%207.5%203%2011c.3%202%201.6%203%203%202.6M16.8%208.3C19%206%2021.5%207.5%2021%2011c-.3%202-1.6%203-3%202.6%22%2F%3E%3Cpath%20d%3D%22M10%2011.5v.6M14%2011.5v.6M11%2015h2l-1%201.2z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2840%20270%29%20rotate%28-10%2012%2012%29%20scale%281.9%29%22%3E%3Cpath%20d%3D%22M3%2012c3.5-5.5%209-6%2013%200-4%206-9.5%205.5-13%200z%22%2F%3E%3Cpath%20d%3D%22M16%2012l5-4v8z%22%2F%3E%3Ccircle%20cx%3D%227.3%22%20cy%3D%2211.2%22%20r%3D%22.6%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28150%20300%29%20rotate%2814%2012%2012%29%20scale%282.0%29%22%3E%3Cpath%20d%3D%22M6%203H5v5a4.5%204.5%200%200%200%209%200V3h-1%22%2F%3E%3Cpath%20d%3D%22M9.5%2012.5v2.5a4.5%204.5%200%200%200%209%200v-2%22%2F%3E%3Ccircle%20cx%3D%2218.5%22%20cy%3D%2211%22%20r%3D%222%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28300%20270%29%20rotate%2822%2012%2012%29%20scale%281.7%29%22%3E%3Cpath%20d%3D%22M12%2013.5c-2.6%200-5%202.4-5%204.6%200%201.6%201.3%202.4%202.7%202.4%201%200%201.5-.5%202.3-.5s1.3.5%202.3.5c1.4%200%202.7-.8%202.7-2.4%200-2.2-2.4-4.6-5-4.6z%22%2F%3E%3Cellipse%20cx%3D%227%22%20cy%3D%229.5%22%20rx%3D%221.7%22%20ry%3D%222.2%22%2F%3E%3Cellipse%20cx%3D%2210%22%20cy%3D%225.8%22%20rx%3D%221.7%22%20ry%3D%222.3%22%2F%3E%3Cellipse%20cx%3D%2214%22%20cy%3D%225.8%22%20rx%3D%221.7%22%20ry%3D%222.3%22%2F%3E%3Cellipse%20cx%3D%2217%22%20cy%3D%229.5%22%20rx%3D%221.7%22%20ry%3D%222.2%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28395%20330%29%20rotate%28-8%2012%2012%29%20scale%282.0%29%22%3E%3Cpath%20d%3D%22M9.8%209.6C8.6%206%208.2%202.5%209.4%202.5s2.2%203.5%202%207.1M14.2%209.6c1.2-3.6%201.6-7.1.4-7.1s-2.2%203.5-2%207.1%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2214.5%22%20r%3D%225.3%22%2F%3E%3Cpath%20d%3D%22M10.3%2014v.5M13.7%2014v.5M12%2016.4v.6%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2860%20395%29%20rotate%280%2012%2012%29%20scale%281.6%29%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%227.5%22%2F%3E%3Cpath%20d%3D%22M5.2%209c3.5%201.6%2010.1%201.6%2013.6%200M5.2%2015c3.5-1.6%2010.1-1.6%2013.6%200%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28235%20400%29%20rotate%28-6%2012%2012%29%20scale%281.9%29%22%3E%3Cpath%20d%3D%22M4%2011.5L12%205l8%206.5M6.5%209.8V19h11V9.8%22%2F%3E%3Cpath%20d%3D%22M10.5%2019v-3.2c0-.9.7-1.5%201.5-1.5s1.5.6%201.5%201.5V19%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28345%20430%29%20rotate%28-16%2012%2012%29%20scale%281.3%29%22%3E%3Cpath%20d%3D%22M12%2020C5.5%2015.6%203%2012.3%203%208.8%203%206.1%205.1%204%207.7%204c1.8%200%203.3.9%204.3%202.4C13%204.9%2014.5%204%2016.3%204%2018.9%204%2021%206.1%2021%208.8c0%203.5-2.5%206.8-9%2011.2z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28440%2020%29%20rotate%2830%2012%2012%29%20scale%281.4%29%22%3E%3Cpath%20d%3D%22M12%2013.5c-2.6%200-5%202.4-5%204.6%200%201.6%201.3%202.4%202.7%202.4%201%200%201.5-.5%202.3-.5s1.3.5%202.3.5c1.4%200%202.7-.8%202.7-2.4%200-2.2-2.4-4.6-5-4.6z%22%2F%3E%3Cellipse%20cx%3D%227%22%20cy%3D%229.5%22%20rx%3D%221.7%22%20ry%3D%222.2%22%2F%3E%3Cellipse%20cx%3D%2210%22%20cy%3D%225.8%22%20rx%3D%221.7%22%20ry%3D%222.3%22%2F%3E%3Cellipse%20cx%3D%2214%22%20cy%3D%225.8%22%20rx%3D%221.7%22%20ry%3D%222.3%22%2F%3E%3Cellipse%20cx%3D%2217%22%20cy%3D%229.5%22%20rx%3D%221.7%22%20ry%3D%222.2%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");-webkit-mask-size:480px 480px;mask-size:480px 480px;animation:doodle 90s linear infinite}
+.pg[data-theme=light] .doodles i{opacity:.085}
+@keyframes doodle{to{transform:translateY(480px)}}
+.hero-glow{position:absolute;left:50%;top:-260px;width:1300px;height:620px;margin-left:-650px;z-index:0;pointer-events:none;background:radial-gradient(closest-side,rgba(201,184,255,.16),rgba(168,240,209,.07) 55%,transparent)}
+.pg[data-theme=light] .hero-glow{background:radial-gradient(closest-side,rgba(201,184,255,.32),rgba(255,233,138,.14) 55%,transparent)}
+.who{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;padding:5px;border-radius:999px;background:var(--glass);border:1px solid rgba(var(--fg),.1);backdrop-filter:blur(10px)}
+.who>span{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;font:600 13px 'Inter',sans-serif;color:var(--text2)}
+.who svg{flex:none}
+.hero-sub{max-width:600px;margin:20px auto 0;font-size:19px;line-height:1.55;color:var(--muted);text-wrap:balance}
+@media (max-width:640px){.hero-sub{font-size:16px}.who{background:none;border:0;padding:0;backdrop-filter:none;gap:6px}.who>span{padding:7px 11px;font-size:12px;gap:6px;background:var(--glass);border:1px solid rgba(var(--fg),.1)}.doodles i{-webkit-mask-size:360px 360px;mask-size:360px 360px}}
+@media (prefers-reduced-motion: reduce){.doodles i{animation:none}}
+
+/* v2 offer: full photo cards */
+.offer{box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.offer-img{transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}.offer:hover .offer-img{transform:scale(1.03)}
+.offer-shade{position:absolute;inset:0;pointer-events:none}
+.offer-left .offer-shade{background:linear-gradient(90deg,rgba(11,11,18,.86) 0%,rgba(11,11,18,.62) 34%,rgba(11,11,18,0) 66%),linear-gradient(0deg,rgba(11,11,18,.45),transparent 45%)}
+.offer-right .offer-shade{background:linear-gradient(270deg,rgba(11,11,18,.86) 0%,rgba(11,11,18,.62) 34%,rgba(11,11,18,0) 66%),linear-gradient(0deg,rgba(11,11,18,.45),transparent 45%)}
+.pg[data-theme=light] .offer{box-shadow:0 2px 4px rgba(60,44,100,.06),0 24px 56px rgba(60,44,100,.16)}
+.pg[data-theme=light] .offer .offer-tag{box-shadow:none}
+@media (max-width:900px){.offer{min-height:540px!important;padding:40px!important}.offer h3{font-size:52px!important}}
+@media (max-width:640px){.offer{min-height:480px!important;padding:24px!important}.offer-copy{margin:0!important}.offer h3{font-size:40px!important}.offer p{font-size:16px!important}#offer article:nth-child(2){align-items:flex-start!important}#offer article:nth-child(2) .offer-img{object-position:80% 100%!important}#offer article:nth-child(2) .offer-shade{background:linear-gradient(180deg,rgba(11,11,18,.92) 0%,rgba(11,11,18,.7) 38%,rgba(11,11,18,0) 66%)!important}#offer article:nth-child(4) .offer-img{object-position:68% 0%!important}.offer-left .offer-shade,.offer-right .offer-shade{background:linear-gradient(0deg,rgba(11,11,18,.92) 0%,rgba(11,11,18,.7) 38%,rgba(11,11,18,0) 70%)}}
+@media (prefers-reduced-motion: reduce){.offer-img{transition:none}}
+
+/* v2 feed filter transition */
+
+.feed-layer{position:absolute;inset:0;transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.feed-track article{margin-bottom:16px}
+@media (prefers-reduced-motion: reduce){.feed-layer{transition:none}}
+
+/* v2 feed: phone layout on small screens */
+@media (max-width:900px){.feed-row{flex-direction:column!important;flex-wrap:nowrap!important;align-items:center!important;gap:0!important;text-align:center}.feed-row>div:first-child{display:contents}.feed-row .tag{order:0}.feed-row h2{order:1;margin-top:14px!important}.feed-row h2+p{order:2;margin:14px auto 0!important;max-width:520px}.feed-win{order:4;flex:none!important;width:300px!important;height:600px!important;margin-top:28px;text-align:left;border-radius:46px;border:7px solid var(--frame);background:var(--deep);box-shadow:0 0 0 1px var(--frame2),0 40px 80px var(--phone-shadow);box-sizing:border-box}.feed-win .feed-clip{border-radius:39px}.feed-win .feed-track{padding:12px!important}.feed-win article{border-radius:18px!important;padding:12px!important}.feed-win article p{font-size:14px!important}.feed-row div[role=group]{order:3;justify-content:center;margin-top:24px!important}.feed-win article span{white-space:nowrap;padding:7px 11px!important;font-size:11px!important}.feed-points{display:none!important}}
+@media (max-width:640px){.feed-win{width:280px!important;height:560px!important}.feed-row div[role=group]{flex-wrap:nowrap!important;overflow-x:auto;justify-content:flex-start!important;width:calc(100% + 40px);margin-left:-20px;margin-right:-20px;padding:0 20px 4px;box-sizing:border-box;scrollbar-width:none}.feed-row div[role=group]::-webkit-scrollbar{display:none}.feed-row div[role=group] button{flex:none}}
+.pg[lang=bn] h1.hd,.pg[lang=bn] h2.hd,.pg[lang=bn] .serif,.pg[lang=ar] h1.hd,.pg[lang=ar] h2.hd,.pg[lang=ar] .serif{font-weight:700!important;font-synthesis-weight:none}
+
+.ic-sun,.ic-moon,.ic-open,.ic-close{display:flex}.pg[data-theme=light] .ic-sun{display:none}.pg:not([data-theme=light]) .ic-moon{display:none}.ic-close{display:none}.pg[data-menu=open] .ic-close{display:flex}.pg[data-menu=open] .ic-open{display:none}.pg:not([data-menu=open]) .m-sheet{display:none!important}
+</style>
+</head>
+<body>
+<div class="pg" id="root" data-theme="dark" dir="ltr" lang="en" style="font-family: 'Inter', sans-serif; color: var(--text); background: var(--bg); overflow-x: clip; min-width: 0">
+<script>(function(){var p=document.currentScript.parentNode;try{var t=localStorage.getItem("petto-theme"),l=localStorage.getItem("petto-lang");p.setAttribute("data-theme",t==="light"?"light":"dark");if(l==="bn"||l==="ar"){p.setAttribute("lang",l);document.documentElement.lang=l;if(l==="ar")p.setAttribute("dir","rtl")}}catch(e){}})()</script>
+
+<!-- NAV -->
+<header style="position: sticky; top: 0; z-index: 30; background: var(--nav); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(var(--fg),.06)">
+<nav class="wrap" aria-label="Main" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; flex-wrap: wrap">
+<a href="#top" aria-label="Petto home" style="display: flex"><img class="logo-d" src="/assets/logo/petto-logo-white.svg" alt="Petto" style="height: 30px; width: auto"><img class="logo-l" src="/assets/logo/petto-logo-dark.svg" alt="Petto" style="height: 30px; width: auto"></a>
+<div class="nav-links" id="navLinks" style="display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: rgba(var(--fg),.04); font: 600 12px 'Inter', sans-serif; letter-spacing: .06em; text-transform: uppercase; flex-wrap: wrap">
+
+</div>
+<div style="display: flex; align-items: center; gap: 10px">
+<div style="position: relative">
+<button type="button" id="langBtn" aria-expanded="false" aria-haspopup="menu" aria-label="Change language" data-t-aria-label="langLabel" title="Change language" data-t-title="langLabel" style="height: 42px; padding: 0 12px; border-radius: 12px; border: 1px solid rgba(var(--fg),.14); background: rgba(var(--fg),.06); color: var(--text); display: flex; align-items: center; gap: 6px; font: 600 13px 'Inter', sans-serif; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg><span id="langShort">EN</span></button>
+<div id="langMenuHost"></div>
+</div>
+<button type="button" id="themeBtn" aria-label="Switch to light theme" title="Switch to light theme" style="width: 42px; height: 42px; border-radius: 12px; border: 1px solid rgba(var(--fg),.14); background: rgba(var(--fg),.06); color: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer">
+<span class="ic-sun"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
+<span class="ic-moon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></span>
+</button>
+<a href="#join" class="btn b-main nav-cta" style="min-height: 40px; padding: 0 18px; font-size: 12px"><span data-t="cta">Get early access</span></a>
+<button type="button" class="nav-menu" id="menuBtn" aria-expanded="false" aria-label="Open menu" data-t-aria-label="menuOpen" data-menu-label style="width: 42px; height: 42px; border-radius: 12px; border: 1px solid rgba(var(--fg),.14); background: rgba(var(--fg),.06); color: var(--text); align-items: center; justify-content: center; cursor: pointer">
+<span class="ic-open"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+<span class="ic-close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+</button>
+</div>
+</nav>
+<div class="m-sheet" style="border-top: 1px solid rgba(var(--fg),.08); background: var(--bg); padding: 12px 20px 24px">
+<a href="#offer" class="hd" style="display: block; padding: 14px 0; font-size: 22px; color: var(--text); text-decoration: none; border-bottom: 1px solid rgba(var(--fg),.08)"><span data-t="navFeatures">Features</span></a>
+<a href="#feed" class="hd" style="display: block; padding: 14px 0; font-size: 22px; color: var(--text); text-decoration: none; border-bottom: 1px solid rgba(var(--fg),.08)"><span data-t="navFeed">Feed</span></a>
+<a href="#app" class="hd" style="display: block; padding: 14px 0; font-size: 22px; color: var(--text); text-decoration: none; border-bottom: 1px solid rgba(var(--fg),.08)"><span data-t="navApp">Inside the app</span></a>
+<a href="#vets" class="hd" style="display: block; padding: 14px 0; font-size: 22px; color: var(--text); text-decoration: none; border-bottom: 1px solid rgba(var(--fg),.08)"><span data-t="navVets">For vets</span></a>
+<a href="#faq" class="hd" style="display: block; padding: 14px 0; font-size: 22px; color: var(--text); text-decoration: none"><span data-t="navFaq">Q&amp;A</span></a>
+<a href="#join" class="btn b-main" style="display: flex; margin-top: 16px; width: 100%"><span data-t="cta">Get early access</span></a>
+</div>
+
+</header>
+
+<!-- HERO: pet profiles burst out of the phone, then keep floating -->
+<section id="top" style="position: relative; padding-top: 88px; overflow: hidden; --p: 0">
+<div class="hero-glow" aria-hidden="true"></div>
+<div class="doodles" aria-hidden="true"><i></i></div>
+<div style="position: relative; z-index: 3; text-align: center; padding: 0 24px; opacity: calc(1 - var(--p) * 1.6); transform: translateY(calc(var(--p) * -90px))">
+<div class="who" role="list" aria-label="Who Petto is for" data-t-aria-label="heroWho"><span role="listitem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--t-peach)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 13.5c-2.6 0-5 2.4-5 4.6 0 1.6 1.3 2.4 2.7 2.4 1 0 1.5-.5 2.3-.5s1.3.5 2.3.5c1.4 0 2.7-.8 2.7-2.4 0-2.2-2.4-4.6-5-4.6z"/><ellipse cx="7" cy="9.5" rx="1.7" ry="2.2"/><ellipse cx="10" cy="5.8" rx="1.7" ry="2.3"/><ellipse cx="14" cy="5.8" rx="1.7" ry="2.3"/><ellipse cx="17" cy="9.5" rx="1.7" ry="2.2"/></svg><span data-t="who1">Pet owners</span></span><span role="listitem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--t-mint)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3H5v5a4.5 4.5 0 0 0 9 0V3h-1"/><path d="M9.5 12.5v2.5a4.5 4.5 0 0 0 9 0v-2"/><circle cx="18.5" cy="11" r="2"/></svg><span data-t="who2">Vets &amp; clinics</span></span><span role="listitem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--t-pink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20C5.5 15.6 3 12.3 3 8.8 3 6.1 5.1 4 7.7 4c1.8 0 3.3.9 4.3 2.4C13 4.9 14.5 4 16.3 4 18.9 4 21 6.1 21 8.8c0 3.5-2.5 6.8-9 11.2z"/></svg><span data-t="who3">Pet lovers &amp; rescuers</span></span></div>
+<h1 class="hd" style="font-size: clamp(44px, 6vw, 86px); margin-top: 22px; text-wrap: balance"><span data-t="heroH1a">One home for pets</span><br><span style="color: var(--t-lav)"><span data-t="heroH1b">and everyone who loves them.</span></span></h1>
+<p class="hero-sub"><span data-t="heroSub">Pet profiles, verified vets and a friendly local feed, together in one free app made for Bangladesh.</span></p>
+<div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 28px">
+<a href="#join" class="btn b-main"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg><span data-t="heroDownload">Download now</span></a>
+<a href="#offer" class="btn b-ghost"><span data-t="heroLearn">Learn more</span></a>
+</div>
+</div>
+<div class="stage" style="position: relative; height: 900px; margin-top: 36px">
+<div class="stage-in" style="position: absolute; inset: 0">
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 200px; width: 1200px; height: 600px; margin-left: -600px; background: radial-gradient(closest-side, rgba(168,240,209,.34), rgba(201,184,255,.18) 55%, transparent)"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; -webkit-mask-image: radial-gradient(62% 72% at 50% 52%, #000 50%, transparent 100%); mask-image: radial-gradient(62% 72% at 50% 52%, #000 50%, transparent 100%)">
+<div class="pan" style="position: absolute; inset: 0">
+<div id="tileRows" style="display: contents"></div>
+</div>
+</div>
+<div aria-hidden="true" class="ring" style="animation-delay: 1.2s"></div>
+<div aria-hidden="true" class="ring" style="animation-delay: 2.7s"></div>
+<div aria-hidden="true" class="ring" style="animation-delay: 4.2s"></div>
+<div style="position: absolute; left: 50%; top: 160px; z-index: 2; margin-left: -140px; transform: translateY(calc(var(--p) * -140px)) scale(calc(1 - var(--p) * .08)); transition: transform .12s linear"><div class="rise">
+<div class="phone" role="img" aria-label="Petto home screen: a pet card, quick actions and a verified vet nearby">
+<div style="padding: 18px 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px"><div><div style="font-size: 12px; color: var(--quiet)">Good evening</div><div style="font: 600 20px 'Inter Tight', sans-serif">Hi, Nadia</div></div><div style="width: 34px; height: 34px; border-radius: 50%; background: #FFB8DA"></div></div>
+<div style="margin-top: 16px; border-radius: 20px; padding: 14px; background: #C9B8FF; color: #0B0B12; display: flex; gap: 12px; align-items: center"><div style="width: 48px; height: 48px; border-radius: 14px; background: #fff"></div><div><div style="font-weight: 700; font-size: 16px">Mishti</div><div style="font-size: 12px; font-weight: 500">Cat · 2 years · Main pet</div></div></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 14px; text-align: center; font-size: 10px; font-weight: 600; color: var(--text4)">
+<div><div style="height: 46px; border-radius: 14px; background: rgba(255,184,218,.18)"></div><div style="margin-top: 6px">Moment</div></div>
+<div><div style="height: 46px; border-radius: 14px; background: rgba(255,196,168,.18)"></div><div style="margin-top: 6px">Lost</div></div>
+<div><div style="height: 46px; border-radius: 14px; background: rgba(181,216,255,.18)"></div><div style="margin-top: 6px">Adopt</div></div>
+<div><div style="height: 46px; border-radius: 14px; background: rgba(168,240,209,.18)"></div><div style="margin-top: 6px">Help</div></div>
+</div>
+<div style="margin-top: 18px; font-size: 13px; font-weight: 700">Vets near you</div>
+<div style="margin-top: 10px; border-radius: 16px; background: var(--surf2); padding: 12px; display: flex; gap: 10px; align-items: center"><div style="width: 38px; height: 38px; border-radius: 50%; background: #A8F0D1"></div><div><div style="font-size: 13px; font-weight: 700">Dr. Farhana Islam</div><div style="font-size: 11px; color: var(--t-mint); font-weight: 600">Verified · Open now</div></div></div>
+<div style="margin-top: 8px; border-radius: 16px; background: var(--surf2); padding: 12px; display: flex; gap: 10px; align-items: center"><div style="width: 38px; height: 38px; border-radius: 50%; background: #B5D8FF"></div><div><div style="font-size: 13px; font-weight: 700">Paws Clinic</div><div style="font-size: 11px; color: var(--quiet); font-weight: 600">Opens 10 AM</div></div></div>
+<div style="margin-top: 14px; border-radius: 16px; background: rgba(255,196,168,.12); padding: 12px; font-size: 12px"><span style="font-weight: 700; color: var(--t-peach)">LOST</span> · Brown dog near Mirpur 10</div>
+</div>
+</div>
+</div>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 180px; z-index: 2; background: linear-gradient(transparent, var(--bg))"></div>
+</div>
+<div role="group" class="grid-switch" aria-label="Grid" data-t-aria-label="grid" style="position: absolute; z-index: 4; right: 24px; bottom: 40px; display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: var(--glass); border: 1px solid rgba(var(--fg),.12); backdrop-filter: blur(12px)">
+<span style="font: 600 11px 'Inter', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--quiet); padding: 0 10px 0 12px"><span data-t="grid">Grid</span></span>
+<span id="gridBtns" style="display: contents"></span>
+</div>
+</div>
+</section>
+
+<!-- WHAT PETTO GIVES YOU: smooth stacking photo cards -->
+<section id="offer" class="wrap" style="padding-top: 80px; padding-bottom: 40px; max-width: 1320px">
+<h2 class="hd" style="font-size: clamp(40px, 5vw, 64px); text-align: center; text-wrap: balance"><span data-t="offerH2">Everything pets need.</span> <span style="color: var(--t-lav)"><span data-t="offerH2b">Free for everyone, always.</span></span></h2>
+<p style="text-align: center; color: var(--muted); font-size: 18px; line-height: 1.55; margin: 16px auto 0; max-width: 560px; text-wrap: balance"><span data-t="offerSub">Petto is free for pet owners, vets and pet lovers, and it always will be.</span></p>
+<div style="margin-top: 64px; display: flex; flex-direction: column; gap: 40px">
+<article data-card="0" class="card offer offer-right" style="--c: 0; position: sticky; top: 110px; min-height: 580px; padding: 56px 64px; display: flex; align-items: flex-end; border: 0; transform-origin: 50% 0; transform: scale(calc(1 - var(--c) * .05)) translateY(calc(var(--c) * -18px)); filter: brightness(calc(1 - var(--c) * .45))">
+<img class="offer-img" src="/assets/img/46254787ceb92d819c6ce7fba3984519.jpg" alt="A woman gently holding a tabby kitten" data-t-alt="o1alt" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%">
+<div class="offer-shade" aria-hidden="true"></div>
+<div class="offer-copy" style="position: relative; max-width: 580px; margin-left: auto; margin-right: 0"><span class="tag offer-tag" style="background: #C9B8FF; color: #0B0B12"><span data-t="o1tag">01 · Profiles</span></span><h3 class="hd serif" style="font-size: clamp(52px, 5.2vw, 76px); line-height: 1; letter-spacing: -.02em; margin-top: 20px; color: #FFFFFF; text-wrap: balance"><span data-t="o1h">A home for every pet's story</span></h3><p style="color: #ECEAF5; font-size: 19px; line-height: 1.6; margin: 16px 0 0; max-width: 500px"><span data-t="o1p">Photos, breed, vaccines and allergies in one place. Health details stay private to you.</span></p></div>
+</article>
+<article data-card="1" class="card offer offer-left" style="--c: 0; position: sticky; top: 130px; min-height: 580px; padding: 56px 64px; display: flex; align-items: flex-end; border: 0; transform-origin: 50% 0; transform: scale(calc(1 - var(--c) * .05)) translateY(calc(var(--c) * -18px)); filter: brightness(calc(1 - var(--c) * .45))">
+<img class="offer-img" src="/assets/img/949bfe83d0390287751676f67bb543ff.jpg" alt="A vet in a white coat with a black and tan dachshund" data-t-alt="o2alt" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 88%">
+<div class="offer-shade" aria-hidden="true"></div>
+<div class="offer-copy" style="position: relative; max-width: 580px; margin-right: auto; margin-left: 0"><span class="tag offer-tag" style="background: #A8F0D1; color: #0B0B12"><span data-t="o2tag">02 · Vets</span></span><h3 class="hd serif" style="font-size: clamp(52px, 5.2vw, 76px); line-height: 1; letter-spacing: -.02em; margin-top: 20px; color: #FFFFFF; text-wrap: balance"><span data-t="o2h">Vets you can actually trust</span></h3><p style="color: #ECEAF5; font-size: 19px; line-height: 1.6; margin: 16px 0 0; max-width: 500px"><span data-t="o2p">Every Verified badge means we checked the licence. See open hours, call the clinic or get directions.</span></p></div>
+</article>
+<article data-card="2" class="card offer offer-right" style="--c: 0; position: sticky; top: 150px; min-height: 580px; padding: 56px 64px; display: flex; align-items: flex-end; border: 0; transform-origin: 50% 0; transform: scale(calc(1 - var(--c) * .05)) translateY(calc(var(--c) * -18px)); filter: brightness(calc(1 - var(--c) * .45))">
+<img class="offer-img" src="/assets/img/2c0b10c3d8bc8b6209fadac6b3722aa8.jpg" alt="A street dog standing on a footpath in a city" data-t-alt="o3alt" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%">
+<div class="offer-shade" aria-hidden="true"></div>
+<div class="offer-copy" style="position: relative; max-width: 580px; margin-left: auto; margin-right: 0"><span class="tag offer-tag" style="background: #FFC4A8; color: #0B0B12"><span data-t="o3tag">03 · Lost &amp; Found</span></span><h3 class="hd serif" style="font-size: clamp(52px, 5.2vw, 76px); line-height: 1; letter-spacing: -.02em; margin-top: 20px; color: #FFFFFF; text-wrap: balance"><span data-t="o3h">Bring lost pets home</span></h3><p style="color: #ECEAF5; font-size: 19px; line-height: 1.6; margin: 16px 0 0; max-width: 500px"><span data-t="o3p">Your post goes to people in your district. Neighbours tap "I saw this pet" to help.</span></p></div>
+</article>
+<article data-card="3" class="card offer offer-left" style="--c: 0; position: sticky; top: 170px; min-height: 580px; padding: 56px 64px; display: flex; align-items: flex-end; border: 0">
+<img class="offer-img" src="/assets/img/25619bd68eb8a425a9f2b5127cb8c81e.jpg" alt="A black puppy looking up, waiting for a home" data-t-alt="o4alt" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%">
+<div class="offer-shade" aria-hidden="true"></div>
+<div class="offer-copy" style="position: relative; max-width: 580px; margin-right: auto; margin-left: 0"><span class="tag offer-tag" style="background: #FFB8DA; color: #0B0B12"><span data-t="o4tag">04 · Adopt &amp; help</span></span><h3 class="hd serif" style="font-size: clamp(52px, 5.2vw, 76px); line-height: 1; letter-spacing: -.02em; margin-top: 20px; color: #FFFFFF; text-wrap: balance"><span data-t="o4h">Find a home. Lend a hand.</span></h3><p style="color: #ECEAF5; font-size: 19px; line-height: 1.6; margin: 16px 0 0; max-width: 500px"><span data-t="o4p">Post pets for adoption with no fees, ever, or ask neighbours for help with walks, food or rides.</span></p></div>
+</article>
+</div>
+</section>
+
+<!-- THE FEED -->
+<section id="feed" class="wrap sec" style="padding-top: 104px">
+<div class="feed-row" style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 400px; min-width: 0">
+<span class="tag"><span data-t="fTag">The feed</span></span>
+<h2 class="hd" style="font-size: clamp(38px, 4.2vw, 58px); margin-top: 18px"><span data-t="fH2a">Your neighbourhood,</span> <span style="color: var(--t-pink)"><span data-t="fH2b">but cuter.</span></span></h2>
+<p style="color: var(--muted); font-size: 18px; line-height: 1.6; margin: 18px 0 0; max-width: 460px"><span data-t="fP">Share moments with photos, then like, save and comment. Pick your district to see what's happening near you.</span></p>
+<div role="group" aria-label="The feed" data-t-aria-label="fTag" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px">
+<span id="feedChips" style="display: contents"></span>
+</div>
+<ul class="feed-points" style="list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; font-size: 15px; color: var(--text4)">
+<li style="display: flex; gap: 10px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color: var(--t-pink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-4-8 7"/></svg><span data-t="fb1">Post moments with photos</span></li>
+<li style="display: flex; gap: 10px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color: var(--t-pink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20c-5-3.5-8-6.5-8-10a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 3.5-3 6.5-8 10z"/></svg><span data-t="fb2">Like, save and comment</span></li>
+<li style="display: flex; gap: 10px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color: var(--t-pink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span data-t="fb3">Filter by your district</span></li>
+<li style="display: flex; gap: 10px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color: var(--t-pink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg><span data-t="fb4">Report and block anytime</span></li>
+</ul>
+</div>
+<div class="feed-win" role="img" aria-label="The feed" data-t-aria-label="fTag" style="flex: 1 1 420px; min-width: 0; position: relative; height: 640px; overflow: hidden;">
+<div class="feed-clip" style="position: absolute; inset: 0; overflow: hidden;-webkit-mask-image: linear-gradient(transparent, #000 10%, #000 88%, transparent); mask-image: linear-gradient(transparent, #000 10%, #000 88%, transparent)">
+<div id="feedLayers" style="display: contents"></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- INSIDE THE APP: pinned, the phone screen changes as you scroll -->
+<section id="app" class="app-sec" style="position: relative; height: 3400px; margin-top: 120px">
+<div id="appPin" style="position: sticky; top: 72px; height: min(860px, calc(100vh - 72px)); overflow: hidden; display: flex; align-items: center">
+<div aria-hidden="true" class="app-glow" id="appGlow" style="position: absolute; right: 8%; top: 50%; width: 760px; height: 760px; margin-top: -380px; border-radius: 50%; background: radial-gradient(closest-side, rgba(201,184,255,.32), transparent); transition: background .8s"></div>
+<div class="wrap app-row" style="width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 48px; position: relative">
+<div class="app-copy" style="flex: 1 1 420px; min-width: 0">
+<span class="tag"><span data-t="navApp">Inside the app</span></span>
+<h2 class="hd" style="font-size: clamp(40px, 4.6vw, 60px); margin-top: 18px"><span data-t="appH2">Scroll through Petto</span></h2>
+<ol id="steps" style="list-style: none; margin: 40px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px">
+
+</ol>
+</div>
+<div class="app-phone" style="flex: 0 0 300px; display: flex; justify-content: center">
+<div class="phone" id="appPhone" role="img" aria-label="Petto app screen: Home">
+<div class="scr" data-scr="0" style="opacity: 1; transform: translateY(0px) scale(1); padding: 28px 16px; box-sizing: border-box">
+<div style="font-size: 12px; color: var(--quiet)">Good evening</div><div style="font: 600 20px 'Inter Tight', sans-serif">Hi, Nadia</div>
+<div style="margin-top: 16px; border-radius: 20px; padding: 14px; background: #C9B8FF; color: #0B0B12; font-weight: 700">Mishti · Cat</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; font-size: 12px; font-weight: 700"><div style="padding: 16px 12px; border-radius: 14px; background: rgba(255,184,218,.18)">Moment</div><div style="padding: 16px 12px; border-radius: 14px; background: rgba(255,196,168,.18)">Lost &amp; Found</div><div style="padding: 16px 12px; border-radius: 14px; background: rgba(181,216,255,.18)">Adoption</div><div style="padding: 16px 12px; border-radius: 14px; background: rgba(168,240,209,.18)">Help</div></div>
+<div style="margin-top: 16px; border-radius: 16px; background: var(--surf2); height: 70px"></div><div style="margin-top: 8px; border-radius: 16px; background: var(--surf2); height: 70px"></div>
+</div>
+<div class="scr" data-scr="1" style="opacity: 0; transform: translateY(40px) scale(0.96)">
+<div style="height: 220px; background: #C9B8FF; display: flex; align-items: flex-end; padding: 18px; box-sizing: border-box; color: #0B0B12"><div style="font: 700 30px 'Inter Tight', sans-serif">Mishti</div></div>
+<div style="padding: 16px"><div style="font-size: 12px; color: var(--quiet)">Cat · Bengal mix · Female</div><div style="display: flex; gap: 8px; margin-top: 12px; font-size: 12px; font-weight: 700"><span style="padding: 8px 14px; border-radius: 999px; background: var(--text); color: var(--bg)">About</span><span style="padding: 8px 14px; border-radius: 999px; background: var(--surf2)">Medical</span></div>
+<div style="margin-top: 14px; border-radius: 16px; background: var(--surf2); padding: 14px; font-size: 12px; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; justify-content: space-between"><span>Rabies</span><span style="color: var(--t-mint); font-weight: 700">Done</span></div><div style="display: flex; justify-content: space-between"><span>FVRCP</span><span style="color: var(--t-mint); font-weight: 700">Done</span></div><div style="display: flex; justify-content: space-between"><span>FeLV</span><span style="color: var(--quiet)">Not yet</span></div></div>
+<div style="margin-top: 12px; font-size: 11px; color: var(--quiet)">Only you can see health details</div></div>
+</div>
+<div class="scr" data-scr="2" style="opacity: 0; transform: translateY(40px) scale(0.96); padding: 28px 16px; box-sizing: border-box">
+<div style="font: 600 20px 'Inter Tight', sans-serif">Find a vet</div>
+<div style="margin-top: 12px; display: flex; align-items: center; gap: 8px; padding: 11px 14px; border-radius: 14px; background: var(--surf2); font-size: 12px; color: var(--quiet)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search vets or clinics</div>
+<div style="display: flex; gap: 6px; margin-top: 10px; font-size: 11px; font-weight: 700"><span style="padding: 6px 10px; border-radius: 999px; background: #A8F0D1; color: #0B0B12">Dhanmondi</span><span style="padding: 6px 10px; border-radius: 999px; background: var(--surf2)">Open now</span><span style="padding: 6px 10px; border-radius: 999px; background: var(--surf2)">Cats</span></div>
+<div style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="border-radius: 16px; background: var(--surf2); padding: 12px; display: flex; gap: 10px; align-items: center"><div style="width: 40px; height: 40px; border-radius: 50%; background: #FFE98A"></div><div style="flex: 1"><div style="font-size: 13px; font-weight: 700">Dr. Farhana Islam</div><div style="font-size: 11px; color: var(--t-mint); font-weight: 600">Verified · Open now</div></div></div>
+<div style="border-radius: 16px; background: var(--surf2); padding: 12px; display: flex; gap: 10px; align-items: center"><div style="width: 40px; height: 40px; border-radius: 50%; background: #B5D8FF"></div><div style="flex: 1"><div style="font-size: 13px; font-weight: 700">Paws Clinic</div><div style="font-size: 11px; color: var(--quiet); font-weight: 600">Verified · Opens 10 AM</div></div></div>
+<div style="border-radius: 16px; background: var(--surf2); padding: 12px; display: flex; gap: 10px; align-items: center"><div style="width: 40px; height: 40px; border-radius: 50%; background: #FFB8DA"></div><div style="flex: 1"><div style="font-size: 13px; font-weight: 700">Dr. Rafiq Ahmed</div><div style="font-size: 11px; color: var(--t-mint); font-weight: 600">Open now</div></div></div>
+<div style="border-radius: 16px; background: var(--surf2); padding: 12px; display: flex; gap: 10px; align-items: center"><div style="width: 40px; height: 40px; border-radius: 50%; background: #C9B8FF"></div><div style="flex: 1"><div style="font-size: 13px; font-weight: 700">Happy Tails Vet Care</div><div style="font-size: 11px; color: var(--t-mint); font-weight: 600">Verified · Open now</div></div></div>
+</div>
+</div>
+<div class="scr" data-scr="3" style="opacity: 0; transform: translateY(40px) scale(0.96)">
+<div style="height: 150px; background: #A8F0D1"></div>
+<div style="padding: 16px; margin-top: -40px"><div style="width: 72px; height: 72px; border-radius: 50%; background: #FFE98A; border: 4px solid var(--deep)"></div><div style="font: 600 20px 'Inter Tight', sans-serif; margin-top: 10px">Dr. Farhana Islam</div><div style="font-size: 12px; color: var(--quiet)">Small animal vet · Dhanmondi</div>
+<div style="display: flex; gap: 6px; margin-top: 12px"><span style="font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #A8F0D1; color: #0B0B12">Verified</span><span style="font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: var(--surf2)">Open now</span></div>
+<div style="display: flex; gap: 8px; margin-top: 14px"><span style="flex: 1; text-align: center; padding: 11px; border-radius: 12px; background: #FFE98A; color: #0B0B12; font-size: 12px; font-weight: 700">Call clinic</span><span style="flex: 1; text-align: center; padding: 11px; border-radius: 12px; background: var(--surf2); font-size: 12px; font-weight: 700">Directions</span></div>
+<div style="margin-top: 14px; border-radius: 16px; background: var(--surf2); padding: 14px; font-size: 12px; color: var(--text4)">Sat to Thu · 10 AM to 9 PM</div></div>
+</div>
+<div class="scr" data-scr="4" style="opacity: 0; transform: translateY(40px) scale(0.96); display: flex; flex-direction: column">
+<div style="padding: 22px 16px 12px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(var(--fg),.08)"><div style="width: 36px; height: 36px; border-radius: 50%; background: #FFE98A"></div><div style="flex: 1"><div style="font-size: 14px; font-weight: 700">Dr. Farhana Islam</div><div style="font-size: 11px; color: var(--t-mint); font-weight: 600">Verified vet</div></div><span style="font-size: 10px; font-weight: 800; padding: 4px 8px; border-radius: 6px; background: #B5D8FF; color: #0B0B12">SOON</span></div>
+<div style="flex: 1; padding: 14px 14px; display: flex; flex-direction: column; gap: 8px; font-size: 12px; line-height: 1.45">
+<div style="align-self: flex-end; max-width: 78%; padding: 10px 12px; border-radius: 16px 16px 4px 16px; background: #C9B8FF; color: #0B0B12">Hi doctor, Mishti isn't eating today.</div>
+<div style="align-self: flex-start; max-width: 78%; padding: 10px 12px; border-radius: 16px 16px 16px 4px; background: var(--surf2)">Any vomiting? If not, bring her in at 5.</div>
+<div style="align-self: flex-end; max-width: 78%; padding: 10px 12px; border-radius: 16px 16px 4px 16px; background: #C9B8FF; color: #0B0B12">No vomiting. See you at 5, thank you!</div>
+<div style="align-self: flex-start; max-width: 78%; padding: 10px 12px; border-radius: 16px 16px 16px 4px; background: var(--surf2)">You're welcome. Bring her vaccine card too.</div>
+</div>
+<div style="margin: 0 12px 16px; padding: 12px 14px; border-radius: 14px; background: var(--surf2); font-size: 12px; color: var(--quiet)">Write a message</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FOR VETS -->
+<section id="vets" class="wrap sec" style="padding-top: 140px">
+<div style="text-align: center">
+<span class="tag"><span data-t="vTag">For vets and clinics</span></span>
+<h2 class="hd" style="font-size: clamp(40px, 5vw, 64px); margin-top: 18px"><span data-t="vH2a">Be the vet pet owners</span> <span style="color: var(--t-mint)"><span data-t="vH2b">trust.</span></span></h2>
+<p style="color: var(--muted); font-size: 18px; line-height: 1.6; margin: 18px auto 0; max-width: 560px"><span data-t="vP">A free clinic profile with a Verified badge once we check your licence. Owners nearby can find you, call you and get directions in one tap.</span></p>
+<a href="#join" class="btn b-main" style="margin-top: 28px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg><span data-t="vCta">Download Petto</span></a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center; margin-top: 72px">
+<div class="vet-art" style="flex: 1 1 400px; position: relative; min-height: 500px; padding-bottom: 64px; display: flex; align-items: center; justify-content: center">
+<div aria-hidden="true" style="position: absolute; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(closest-side, rgba(168,240,209,.26), transparent)"></div>
+<div class="card" style="position: relative; width: 330px; border-radius: 28px">
+<div style="height: 110px; background: #A8F0D1"></div>
+<div style="padding: 0 22px 22px; margin-top: -42px">
+<div style="width: 84px; height: 84px; border-radius: 50%; background: #FFE98A; border: 5px solid var(--surf); display: flex; align-items: center; justify-content: center"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#0B0B12" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 8 0V3M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/></svg></div>
+<div style="font: 600 22px 'Inter Tight', sans-serif; margin-top: 12px">Dr. Farhana Islam</div>
+<div style="font-size: 13px; color: var(--quiet); margin-top: 2px"><span data-t="vRole">Small animal vet · Dhanmondi, Dhaka</span></div>
+<div style="display: flex; gap: 6px; margin-top: 14px; flex-wrap: wrap; font-size: 12px; font-weight: 700"><span style="padding: 5px 11px; border-radius: 999px; background: #A8F0D1; color: #0B0B12"><span data-t="vVerified">Verified</span></span><span style="padding: 5px 11px; border-radius: 999px; background: var(--surf2); color: var(--t-mint)"><span data-t="vOpen">Open now</span></span><span style="padding: 5px 11px; border-radius: 999px; background: var(--surf2); color: var(--text4)"><span data-t="vAnimals">Cats · Dogs · Birds</span></span></div>
+<div style="margin-top: 14px; border-radius: 14px; background: var(--surf2); padding: 12px 14px; font-size: 12px; color: var(--text4); line-height: 1.6"><span data-t="vHours">Sat to Thu · 10 AM to 9 PM</span><br>English · <span style="font-family: 'Hind Siliguri', sans-serif">বাংলা</span></div>
+<div style="display: flex; gap: 8px; margin-top: 14px"><span style="flex: 1; text-align: center; padding: 12px; border-radius: 12px; background: #FFE98A; color: #0B0B12; font-size: 13px; font-weight: 700"><span data-t="vCall">Call clinic</span></span><span style="flex: 1; text-align: center; padding: 12px; border-radius: 12px; background: var(--surf2); font-size: 13px; font-weight: 700"><span data-t="vDir">Directions</span></span></div>
+</div>
+</div>
+<div class="floaty vet-chip-a" style="position: absolute; left: 4%; top: 40px; padding: 12px 16px; border-radius: 16px; background: #A8F0D1; color: #0B0B12; font-weight: 700; font-size: 14px; display: flex; gap: 8px; align-items: center; box-shadow: 0 20px 40px var(--shadow)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B0B12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-t="vChip">Licence verified</span></div>
+<div class="floaty vet-chip-b" style="position: absolute; right: 6%; bottom: 0; padding: 14px 16px; border-radius: 18px; background: var(--surf); border: 1px solid rgba(var(--fg),.12); box-shadow: 0 20px 40px var(--shadow); animation-delay: -3s">
+<div style="font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--quiet)"><span data-t="vPrimary">PRIMARY VET FOR</span></div>
+<div style="display: flex; align-items: center; gap: 10px; margin-top: 8px"><div style="display: flex"><img src="/assets/img/8db092cfb368f2fc8b9492edcdfc5ef7.jpg" alt="" style="width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 2px solid var(--surf)"><img src="/assets/img/8a4c8562af639ade62f71825a9521de7.jpg" alt="" style="width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 2px solid var(--surf); margin-left: -10px"><img src="/assets/img/a6240391bb11317cc841d6551294b9a8.jpg" alt="" style="width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 2px solid var(--surf); margin-left: -10px"></div><span style="font-size: 13px; font-weight: 600">Mishti, Bhulu, Pinky</span></div>
+</div>
+</div>
+<div style="flex: 1 1 460px; min-width: 0">
+<h3 class="hd serif" style="font-size: clamp(30px, 3.2vw, 42px)"><span data-t="vStepsH">Go live in three steps</span></h3>
+<ol style="list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-direction: column; gap: 14px">
+<li class="card vstep" style="border-radius: 24px; padding: 24px 28px; display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: center"><span class="serif" style="font-size: 72px; line-height: .8; color: var(--t-lav)"><span data-t="n1">01</span></span><div><div class="hd" style="font-size: 22px"><span data-t="vs1t">Sign up as a vet</span></div><div style="color: var(--muted); font-size: 16px; line-height: 1.55; margin-top: 6px"><span data-t="vs1b">Choose "Vet" when you create your account.</span></div></div></li>
+<li class="card vstep" style="border-radius: 24px; padding: 24px 28px; display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: center"><span class="serif" style="font-size: 72px; line-height: .8; color: var(--t-lav)"><span data-t="n2">02</span></span><div><div class="hd" style="font-size: 22px"><span data-t="vs2t">Add licence and clinic</span></div><div style="color: var(--muted); font-size: 16px; line-height: 1.55; margin-top: 6px"><span data-t="vs2b">Your licence number, clinic address and hours.</span></div></div></li>
+<li class="card vstep" style="border-radius: 24px; padding: 24px 28px; display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: center; border-color: var(--t-butter)"><span class="serif" style="font-size: 72px; line-height: .8; color: var(--t-butter)"><span data-t="n3">03</span></span><div><div class="hd" style="font-size: 22px"><span data-t="vs3t">Get verified</span></div><div style="color: var(--muted); font-size: 16px; line-height: 1.55; margin-top: 6px"><span data-t="vs3b">We check your licence and add the Verified badge.</span></div></div></li>
+</ol>
+<ul class="vet-ticks" style="list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; font-size: 15px; color: var(--text4)">
+<li style="display: flex; gap: 10px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color: var(--t-mint)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-t="tick1">Verified badge</span></li>
+<li style="display: flex; gap: 10px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color: var(--t-mint)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-t="tick2">Clinic profile with hours</span></li>
+<li style="display: flex; gap: 10px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color: var(--t-mint)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-t="tick3">Found by owners nearby</span></li>
+<li style="display: flex; gap: 10px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color: var(--t-mint)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-t="tick4">One-tap call and directions</span></li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- SPECIES MARQUEE -->
+<div aria-hidden="true" style="margin-top: 120px; border-top: 1px solid rgba(var(--fg),.06); border-bottom: 1px solid rgba(var(--fg),.06); padding: 18px 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)">
+<div class="mq" style="display: flex; gap: 36px; width: max-content; white-space: nowrap; font: 700 13px 'Inter', sans-serif; letter-spacing: .12em; color: var(--quiet)">
+<span><span data-t="marquee">CATS ✦ DOGS ✦ BIRDS ✦ RABBITS ✦ FISH ✦ HAMSTERS ✦ TURTLES ✦ RESCUES ✦ STRAYS ✦ CATS ✦ DOGS ✦ BIRDS ✦ RABBITS ✦</span></span><span><span data-t="marquee">CATS ✦ DOGS ✦ BIRDS ✦ RABBITS ✦ FISH ✦ HAMSTERS ✦ TURTLES ✦ RESCUES ✦ STRAYS ✦ CATS ✦ DOGS ✦ BIRDS ✦ RABBITS ✦</span></span>
+</div>
+</div>
+
+<!-- Q&A -->
+<section id="faq" class="wrap sec faq-sec" style="padding-top: 140px; display: flex; flex-wrap: wrap; gap: 56px">
+<div style="flex: 1 1 300px">
+<div class="faq-head" style="position: sticky; top: 120px">
+<span class="tag"><span data-t="navFaq">Q&amp;A</span></span>
+<h2 class="hd" style="font-size: clamp(44px, 5.4vw, 72px); margin-top: 18px"><span data-t="faqH2a">Questions?</span><br><span style="color: var(--quiet)"><span data-t="faqH2b">Answers.</span></span></h2>
+<p style="color: var(--muted); margin: 20px 0 0; line-height: 1.6"><span data-t="faqStill">Still curious? Write to</span> <a href="mailto:support@petto.live">support@petto.live</a></p>
+</div>
+</div>
+<div id="faqList" style="flex: 2 1 520px; min-width: 0; border-top: 1px solid rgba(var(--fg),.1)">
+
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer id="join" class="foot" style="--f: 0; margin-top: 160px; position: relative; overflow: hidden">
+<div class="wrap">
+<div class="card" style="padding: clamp(32px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 48px; background: radial-gradient(80% 120% at 100% 100%, rgba(201,184,255,.25), transparent 60%), linear-gradient(160deg,var(--card-a),var(--card-b))">
+<div style="flex: 1 1 420px; min-width: 0">
+<span class="tag"><span data-t="quizTag">Quick question</span></span>
+<h2 class="hd" style="font-size: clamp(36px, 4.4vw, 56px); margin-top: 18px"><span data-t="quizH">Which pet person are you?</span></h2>
+<div id="picks" role="group" aria-label="Pick one" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px">
+
+</div>
+<p id="answer" style="margin: 22px 0 0; font: 500 20px/1.5 'Inter Tight', sans-serif; color: var(--text2); min-height: 60px"><span data-t="pickPrompt">Pick one. There is no wrong answer.</span></p>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end">
+<div class="hd" style="font-size: 28px"><span data-t="cta">Get early access</span></div>
+<p style="color: var(--muted); margin: 10px 0 0; line-height: 1.6"><span data-t="eaP">One email the day Petto lands on Google Play. No spam.</span></p>
+<form id="joinForm" style="margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px">
+<label for="email" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)"><span data-t="email">Email address</span></label>
+<input id="email" type="email" placeholder="you@example.com" autocomplete="email" style="flex: 1 1 220px; min-height: 52px; padding: 0 18px; border-radius: 12px; border: 1px solid rgba(var(--fg),.16); background: rgba(var(--fg),.06); font: 500 15px 'Inter', sans-serif; color: var(--text); box-sizing: border-box">
+<button type="submit" class="btn b-main" style="min-height: 52px"><span data-t="notify">Notify me</span></button>
+</form>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; margin-top: 64px; font-size: 15px">
+<div style="display: flex; gap: 48px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 12px"><span style="color: var(--quiet); font-size: 12px; font-weight: 700; letter-spacing: .1em"><span data-t="explore">EXPLORE</span></span><a href="/features/" style="color: var(--text2); text-decoration: none"><span data-t="navFeatures">Features</span></a><a href="/app/" style="color: var(--text2); text-decoration: none"><span data-t="navApp">Inside the app</span></a><a href="/vets/" style="color: var(--text2); text-decoration: none"><span data-t="navVets">For vets</span></a><a href="/help/" style="color: var(--text2); text-decoration: none"><span data-t="navFaq">Q&amp;A</span></a></div>
+<div style="display: flex; flex-direction: column; gap: 12px"><span style="color: var(--quiet); font-size: 12px; font-weight: 700; letter-spacing: .1em"><span data-t="legal">LEGAL</span></span><a href="/privacy/" style="color: var(--text2); text-decoration: none"><span data-t="privacy">Privacy</span></a><a href="/terms/" style="color: var(--text2); text-decoration: none"><span data-t="terms">Terms</span></a><a href="/guidelines/" style="color: var(--text2); text-decoration: none"><span data-t="guidelines">Community guidelines</span></a><a href="/child-safety/" style="color: var(--text2); text-decoration: none"><span data-t="child">Child safety</span></a><a href="/delete-account/" style="color: var(--text2); text-decoration: none"><span data-t="delete">Delete account</span></a></div>
+</div>
+<div class="foot-hello" style="text-align: right"><span style="color: var(--quiet); font-size: 12px; font-weight: 700; letter-spacing: .1em"><span data-t="hello">SAY HELLO</span></span><div style="margin-top: 12px"><a href="mailto:support@petto.live" class="hd" style="font-size: 26px; color: var(--t-butter); text-decoration: none">support@petto.live</a></div><div style="margin-top: 10px; color: var(--quiet); font-size: 14px">English · <span style="font-family: 'Hind Siliguri', sans-serif">বাংলা</span> · <span style="font-family: 'IBM Plex Sans Arabic', sans-serif">العربية</span></div></div>
+</div>
+</div>
+<div role="img" aria-label="Petto" style="margin: 72px auto 0; max-width: 980px; padding: 0 24px; box-sizing: border-box; transform: translateY(calc((1 - var(--f)) * 24%)); opacity: calc(.3 + var(--f) * .55)"><div class="biglogo"></div></div>
+<div class="wrap" style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 18px; padding-bottom: 28px; font-size: 13px; color: var(--quiet)"><span><span data-t="copy">© 2026 Petto</span></span><span><span data-t="made">Made with love for every pet in Bangladesh</span></span></div>
+</footer>
+</div>
+<script src="/assets/js/petto-text.js"></script>
+<script src="/assets/js/main.js"></script>
+</body>
+</html>
