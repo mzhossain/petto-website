@@ -74,6 +74,11 @@
     state.theme = state.theme === 'dark' ? 'light' : 'dark';
     store.set('petto-theme', state.theme); paintRoot();
   });
+  (function () {
+    var hdr = document.querySelector('header');
+    function atTop() { if (hdr) hdr.classList.toggle('at-top', (window.scrollY || document.documentElement.scrollTop) < 24); }
+    window.addEventListener('scroll', atTop, { passive: true }); atTop();
+  })();
   $('menuBtn').addEventListener('click', function () { state.menu = !state.menu; paintRoot(); });
   $('langBtn').addEventListener('click', function (e) { e.stopPropagation(); state.langMenu = !state.langMenu; paintRoot(); paintLangMenu(); });
   $('langMenuHost').addEventListener('click', function (e) {
