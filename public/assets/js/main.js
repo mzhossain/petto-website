@@ -19,6 +19,7 @@
   };
   var L = TEXT[state.lang];
   var els = {
+    header: document.querySelector('header'), head: $('heroHead'), phone: $('heroPhone'),
     hero: $('top'), app: $('app'), appPin: $('appPin'), foot: $('join'),
     cards: Array.prototype.slice.call(document.querySelectorAll('[data-card]'))
   };
@@ -74,11 +75,6 @@
     state.theme = state.theme === 'dark' ? 'light' : 'dark';
     store.set('petto-theme', state.theme); paintRoot();
   });
-  (function () {
-    var hdr = document.querySelector('header');
-    function atTop() { if (hdr) hdr.classList.toggle('at-top', (window.scrollY || document.documentElement.scrollTop) < 24); }
-    window.addEventListener('scroll', atTop, { passive: true }); atTop();
-  })();
   $('menuBtn').addEventListener('click', function () { state.menu = !state.menu; paintRoot(); });
   $('langBtn').addEventListener('click', function (e) { e.stopPropagation(); state.langMenu = !state.langMenu; paintRoot(); paintLangMenu(); });
   $('langMenuHost').addEventListener('click', function (e) {
@@ -176,18 +172,49 @@
     }
     return rows;
   }
+  /* Hero scroll drift: transforms are written straight to the few elements that move. */
+  var heroP = 0, heroRows = [];
+  function paintHero() {
+    var p = heroP;
+    heroRows.forEach(function (r) { r.el.style.transform = 'translate(' + (p * r.sx).toFixed(2) + 'px,' + (p * r.sy).toFixed(2) + 'px)'; });
+    if (els.phone) els.phone.style.transform = 'translateY(' + (p * -140).toFixed(2) + 'px) scale(' + (1 - p * 0.08).toFixed(4) + ')';
+    if (els.head) {
+      els.head.style.opacity = Math.max(0, 1 - p * 1.6).toFixed(4);
+      els.head.style.transform = 'translateY(' + (p * -90).toFixed(2) + 'px)';
+    }
+  }
+
+  /* Phones only get the tiles that can show. A tile is kept if the box it sweeps (scroll drift, 60px pan,
+     10px bob) reaches inside both the stage and the edge-fade ellipse (outside it the fade is solid). */
+  var narrow = window.matchMedia('(max-width: 640px)');
+  function stageBox() {
+    var s = document.querySelector('#top .stage-in');
+    return { w: s.offsetWidth, h: s.offsetHeight };
+  }
+  function canShow(t, row, box) {
+    var x0 = t.x - 82 + Math.min(0, row.sx) - 60, x1 = t.x + 82 + Math.max(0, row.sx) + 60;
+    var y0 = t.y + Math.min(0, row.sy) - 10, y1 = t.y + t.h + Math.max(0, row.sy);
+    if (x1 <= -box.w / 2 || x0 >= box.w / 2 || y1 <= 0 || y0 >= box.h) return false;
+    var cy = box.h * 0.52;
+    var nx = Math.max(x0, Math.min(0, x1)) / (box.w * 0.62), ny = (Math.max(y0, Math.min(cy, y1)) - cy) / (box.h * 0.72);
+    return nx * nx + ny * ny < 1;
+  }
+
   /* Tiles are patched in place (not rebuilt), so switching Masonry/Squares glides them to new spots. */
   function buildTiles() {
     var host = $('tileRows'), rows = layoutRows(state.grid);
+    if (narrow.matches) {
+      var box = stageBox();
+      rows.forEach(function (row) { row.tiles = row.tiles.filter(function (t) { return canShow(t, row, box); }); });
+    }
     while (host.children.length > rows.length) host.removeChild(host.lastChild);
     rows.forEach(function (row, i) {
       var rowEl = host.children[i];
       if (!rowEl) {
         rowEl = document.createElement('div');
-        rowEl.style.cssText = 'position: absolute; inset: 0; transition: transform .12s linear';
+        rowEl.style.cssText = 'position: absolute; inset: 0';
         host.appendChild(rowEl);
       }
-      rowEl.style.transform = 'translate(calc(var(--p) * ' + row.sx + 'px), calc(var(--p) * ' + row.sy + 'px)) scale(calc(1 + var(--p) * .12))';
       while (rowEl.children.length > row.tiles.length) rowEl.removeChild(rowEl.lastChild);
       row.tiles.forEach(function (t, j) {
         var el = rowEl.children[j];
@@ -209,6 +236,8 @@
         } else if (heart) heart.remove();
       });
     });
+    heroRows = rows.map(function (row, i) { return { el: host.children[i], sx: row.sx, sy: row.sy }; });
+    paintHero();
   }
   function buildGrid() {
     $('gridBtns').innerHTML = [['masonry', L.gridMasonry], ['squares', L.gridSquares]].map(function (g) {
@@ -374,37 +403,51 @@
   /* There is no sign-up service behind this form yet, so it does not submit anywhere. */
   $('joinForm').addEventListener('submit', function (e) { e.preventDefault(); });
 
-  /* ================= scroll-linked values: --p (hero), --c (cards), --f (footer) ================= */
-  var raf = 0, ioP = 0;
+  /* ================= scroll-linked values: hero drift, --c (cards), --f (footer) ================= */
+  var raf = 0, ioP = 0, scrolling = false, stopTimer = 0;
   function onScroll() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; update(); }); }
-  function pinProgress(wrap, pin) {
-    if (!wrap || !pin) return 0;
-    var r = wrap.getBoundingClientRect(), span = r.height - pin.offsetHeight;
-    if (span <= 0) return 0;
-    return Math.min(1, Math.max(0, -r.top / span));
+  function onPageScroll() {
+    scrolling = true;
+    clearTimeout(stopTimer);
+    stopTimer = setTimeout(function () { scrolling = false; onScroll(); }, 150);
+    onScroll();
   }
   function update() {
+    /* 1. read all layout */
     var vh = window.innerHeight || 900, se = document.scrollingElement || document.documentElement;
-    if (els.hero) {
-      var scrolls = se.scrollHeight > vh + 50, rh = els.hero.getBoundingClientRect();
-      var hp = scrolls ? Math.min(1, Math.max(0, -rh.top / rh.height)) : ioP;
-      els.hero.style.setProperty('--p', hp.toFixed(4));
+    var scrollY = window.scrollY || se.scrollTop, scrollH = se.scrollHeight;
+    var rh = els.hero && els.hero.getBoundingClientRect();
+    var rApp = els.app && els.appPin && els.app.getBoundingClientRect(), pinH = rApp ? els.appPin.offsetHeight : 0;
+    var rCards = els.cards.map(function (c) { return c.getBoundingClientRect(); });
+    var cur = 'top';
+    NAV.forEach(function (n) { var el = document.getElementById(n[0]); if (el && el.getBoundingClientRect().top <= 140) cur = n[0]; });
+    var rf = els.foot && els.foot.getBoundingClientRect();
+
+    /* 2. write */
+    if (els.header) {
+      els.header.classList.toggle('at-top', scrollY < 24);
+      els.header.classList.toggle('over-hero', !!rh && rh.bottom > 0);
     }
-    var s = pinProgress(els.app, els.appPin), step = Math.min(4, Math.floor(s * 5));
+    if (rh) {
+      var onScreen = rh.bottom > 0 && rh.top < vh;
+      els.hero.classList.toggle('still', scrolling || !onScreen);
+      if (onScreen) {
+        var hp = reduced() ? 0 : (scrollH > vh + 50 ? Math.min(1, Math.max(0, -rh.top / rh.height)) : ioP);
+        if (Math.abs(hp - heroP) > 0.0001) { heroP = hp; paintHero(); }
+      }
+    }
+    var span = rApp ? rApp.height - pinH : 0;
+    var s = span > 0 ? Math.min(1, Math.max(0, -rApp.top / span)) : 0, step = Math.min(4, Math.floor(s * 5));
     var changed = Math.abs(s - appProgress) > 0.002;
     appProgress = s;
     if (step !== state.step) { state.step = step; paintSteps(); } else if (changed) paintSteps();
     for (var i = 0; i < 3; i++) {
-      var a = els.cards[i], b = els.cards[i + 1];
-      if (!a || !b) continue;
-      var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
-      a.style.setProperty('--c', Math.min(1, Math.max(0, (ra.bottom - rb.top) / ra.height)).toFixed(4));
+      var ra = rCards[i], rb = rCards[i + 1];
+      if (!ra || !rb) continue;
+      els.cards[i].style.setProperty('--c', Math.min(1, Math.max(0, (ra.bottom - rb.top) / ra.height)).toFixed(4));
     }
-    var cur = 'top';
-    NAV.forEach(function (n) { var el = document.getElementById(n[0]); if (el && el.getBoundingClientRect().top <= 140) cur = n[0]; });
     if (cur !== state.nav) { state.nav = cur; paintNav(); }
-    if (els.foot) {
-      var rf = els.foot.getBoundingClientRect();
+    if (rf) {
       var f = rf.height > vh * 2 ? 1 : Math.min(1, Math.max(0, (vh - rf.top) / rf.height));
       els.foot.style.setProperty('--f', f.toFixed(4));
     }
@@ -426,7 +469,13 @@
       onScroll();
     }, { threshold: th }).observe(els.hero);
   }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
+  window.addEventListener('scroll', onPageScroll, { passive: true });
+  /* Rebuild the tiles when crossing 640px, or when a phone's width changes (not on URL-bar height changes). */
+  var builtNarrow = narrow.matches, builtW = window.innerWidth;
+  window.addEventListener('resize', function () {
+    var w = window.innerWidth;
+    if (narrow.matches !== builtNarrow || (narrow.matches && w !== builtW)) { builtNarrow = narrow.matches; builtW = w; buildTiles(); }
+    onScroll();
+  });
   update();
 })();

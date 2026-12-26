@@ -1,0 +1,49 @@
+# Progress
+
+## WEB-1: smooth hero scroll (2026-12-26)
+
+### Changes
+- `public/assets/js/main.js`
+  - `--p` is gone. `paintHero()` writes transform/opacity to the tile rows, phone wrapper and headline block, and runs again after a grid switch.
+  - `update()` reads all layout first, then writes. Hero work is skipped when the hero is off screen or progress is unchanged.
+  - `#top.still` is set while scrolling (until 150 ms after) and when the hero is off screen.
+  - At 640px and below only tiles that can be seen are created. Rebuilt on crossing 640px, and on a width change below it.
+  - The header's `at-top` class moved into `update()`; `over-hero` is new.
+- `public/index.html`
+  - `.still` pauses bob, pop, pan, ring and doodle. The burst intro keeps running.
+  - Tile mask replaced by a static `.tile-fade` gradient to `var(--bg)`. The tile wrapper now has `overflow: hidden`, because the mask was also clipping the tiles.
+  - Solid header with no blur over the hero; no blur on the grid switch.
+  - `will-change` on rows and phone, plus the headline block (not in the request).
+  - Lighter tile shadow at 640px and below. Row scale-on-scroll and the `.12s` transitions removed.
+
+### Behaviour differences
+- With reduced motion on, the scroll drift and headline fade are now off (before, they still ran).
+- Rows no longer grow while scrolling.
+- The fade now covers the background glow and doodles outside the ellipse instead of letting them show through. Hard to see in screenshots.
+- On phones the intro burst has fewer tiles, because never-visible ones are not created (36 to 20 masonry, 55 to 32 squares at 390px).
+
+### Scroll trace
+Headless Edge on the dev PC (Intel Iris Xe), motion forced on, wheel-driven scroll 1000px down and up, five runs, median. No CPU throttling.
+
+| | Mobile 390px before | after | Desktop 1440px before | after |
+|---|---|---|---|---|
+| p95 frame gap (ms) | 66.8 | 17.0 | 66.7 | 33.4 |
+| Frames over 20 ms | 55 | 12 | 51 | 31 |
+| Style recalc (ms per second) | 258 | 37 | 217 | 29 |
+| Script (ms per second) | 267 | 46 | 222 | 34 |
+| Layerize (ms per second) | 43 | 106 | 118 | 250 |
+
+Layerize rose: more frames are produced and there are more separate layers.
+
+A 4x CPU throttle run (three runs) was much noisier and slow both ways: median frame gap 150 to 83 ms mobile, 301 to 200 ms desktop.
+
+### Checked
+No console errors; `.still`, pause states, header states, grid switch, resize across 640px, reduced motion; before/after screenshots in both themes and grids; culled against unculled phone layout (identical at 390, 430 and 640px once grid transitions had finished).
+
+### Not verified
+- No real phone, Safari/iOS or Firefox. Touch scrolling could not be simulated (headless touch gestures did not scroll).
+- Arabic and Bangla layouts were not screenshotted.
+- There is no "UI task checklist" section in `CLAUDE.md`.
+
+### Phone testing
+`npx wrangler dev --ip 0.0.0.0`, then open `http://<PC IP address>:8787` on a phone on the same Wi-Fi. Turn the phone's reduce-motion setting off to see the drift.
