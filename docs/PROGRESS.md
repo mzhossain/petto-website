@@ -81,3 +81,11 @@ Known limits:
 - Not checked: real phones, Safari, Firefox. No "UI task checklist" section exists in CLAUDE.md.
 
 Checked in headless Edge at 390, 768, 1024, 1101, 1201, 1280, 1366, 1920 px (1366 and 390 also in ar and bn): correct file loads, no console errors, no broken images, no sideways overflow in ar/bn.
+
+## Feature cards: dark text, no dark fade (2026-12-27)
+
+Replaces the fade and text placement notes in the WEB-2 section above.
+- The `.offer-shade` overlays are removed. Each card has its own `--paper`, `--ink`, `--ink2` colours.
+- Above 1000px the text sits on the empty side of the artwork (narrower column up to 1200px; card 3 is lifted to clear the lamp and cat).
+- At 1000px and below the artwork is on top and the text below it on the card colour; cards are taller than before and stick a little higher on the screen.
+- Not checked: real phones, Safari, Firefox.
