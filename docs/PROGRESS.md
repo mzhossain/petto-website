@@ -62,3 +62,22 @@ No console errors; `.still`, pause states, header states, grid switch, resize ac
 - The mockup frame is shortened to as little as 500px (of 580) before scaling; no screen content is clipped.
 - Phone mockup width, before to after: 390x844 224 to 320, 430x932 224 to 369, 390x664 224 to 219, 360x640 224 to 206, 320x568 224 to 165. On the short sizes the old layout ran off the bottom of the screen; it now fits.
 - Checked in headless Edge: en/bn/ar, console errors, resize between desktop and mobile. Not checked: real phones, Safari, landscape.
+
+## WEB-2: new "Everything pets need" card images (2026-12-27)
+
+Files (public/assets/img/): `offer-{profiles,vets,lost-found,adopt-help}-{desktop,phone}.webp`, sources in `petto-website-source/offer/`.
+- Desktop 2560x1170, 238-278 KB, copied unchanged. Phone 1080x1480, 89-93 KB, re-encoded at quality 80 (sources were 150-161 KB). No cropping in the exports.
+- `<picture>` switches at 640px. Alt text updated in en, bn, ar. The four old JPGs were deleted (only the cards used them).
+- object-position: cards 1 and 3 `0% 50%`, cards 2 and 4 `100% 50%`, phones `50% 0%`.
+
+Changes beyond the brief:
+- Card 2 text is now at the bottom on phones (approved in chat: the new image has the vet and cat at the top).
+- 641-1200px: bottom fade instead of side fade, because the text sits over the image there.
+- Arabic above 1200px: cards 2 and 4 text block narrowed to 440px so it stays off the characters.
+
+Known limits:
+- Phones: card 4's sleeping dog sits behind the card label, and card 3's small cat under the street lamp is hidden behind the text.
+- 641-1200px: the text and fade cover paws and lower bodies; faces stay clear.
+- Not checked: real phones, Safari, Firefox. No "UI task checklist" section exists in CLAUDE.md.
+
+Checked in headless Edge at 390, 768, 1024, 1101, 1201, 1280, 1366, 1920 px (1366 and 390 also in ar and bn): correct file loads, no console errors, no broken images, no sideways overflow in ar/bn.
