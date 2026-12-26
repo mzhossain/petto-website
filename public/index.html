@@ -28,7 +28,6 @@ h1.hd span,h2.hd span{font-style:normal}
 .scr{position:absolute;inset:0;transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
 .step{transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
 .faq-a{display:grid;transition:grid-template-rows .6s cubic-bezier(.2,.8,.2,1),opacity .5s}
-.biglogo{-webkit-mask:url(/assets/logo/petto-logo-white.svg) center/contain no-repeat;mask:url(/assets/logo/petto-logo-white.svg) center/contain no-repeat;background:linear-gradient(90deg,#C9B8FF 0 27%,#A8F0D1 27% 47%,#FFE98A 47% 60%,#FFC4A8 60% 71.7%,#FFB8DA 71.7% 100%);aspect-ratio:222/85;width:100%}
 .tile{position:absolute;width:164px;margin-left:-82px;border-radius:22px;overflow:hidden;background:var(--surf2);border:1px solid rgba(var(--fg),.08);box-sizing:border-box;box-shadow:0 20px 40px var(--shadow);animation-name:burst,bob;animation-timing-function:cubic-bezier(.16,1,.3,1),ease-in-out;animation-iteration-count:1,infinite;animation-direction:normal,alternate;animation-fill-mode:both,none;transition:left .9s cubic-bezier(.65,0,.35,1),top .9s cubic-bezier(.65,0,.35,1),height .9s cubic-bezier(.65,0,.35,1)}
 .heart{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;background:#FFB8DA;display:flex;align-items:center;justify-content:center;animation:pop 7s ease-in-out infinite both}
 .ring{position:absolute;left:50%;top:450px;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;border:1px solid rgba(201,184,255,.45);z-index:1;animation:ring 4.5s cubic-bezier(.2,.8,.2,1) infinite both}
@@ -41,7 +40,7 @@ h1.hd span,h2.hd span{font-style:normal}
 .pg,.phone{--bg:#0B0B12;--card-a:#1C1C28;--card-b:#13131C;--surf:#15151F;--surf2:#181822;--deep:#0E0E15;--text:#F5F4FA;--text2:#E5E3F0;--text3:#D9D6EE;--text4:#C9C7D9;--muted:#A3A1B5;--quiet:#8E8CA3;--fg:255,255,255;--nav:rgba(11,11,18,.72);--glass:rgba(21,21,31,.82);--shadow:rgba(0,0,0,.45);--t-lav:#C9B8FF;--t-mint:#A8F0D1;--t-butter:#FFE98A;--t-peach:#FFC4A8;--t-pink:#FFB8DA;--t-sky:#B5D8FF;--logo-grey:#9C9AB0;--frame:#2A2A36;--frame2:#3A3A48;--phone-shadow:rgba(0,0,0,.6)}
 .pg[data-theme=light],.pg[data-theme=light] .phone{--bg:#F4F1EC;--card-a:#FFFFFF;--card-b:#FFFFFF;--surf:#FFFFFF;--surf2:#F4F1F6;--deep:#FFFFFF;--text:#1A1722;--text2:#2A2733;--text3:#3A3644;--text4:#4B4757;--muted:#5C5868;--quiet:#6D6979;--fg:26,23,34;--nav:rgba(244,241,236,.82);--glass:rgba(255,255,255,.9);--shadow:rgba(60,44,100,.14);--t-lav:#5B3FD0;--t-mint:#0C7A52;--t-butter:#8A6400;--t-peach:#B04A1E;--t-pink:#A8326C;--t-sky:#2462A8;--logo-grey:#1A1722;--frame:#E9E5EE;--frame2:#D6D0DE;--phone-shadow:rgba(60,44,100,.22)}
 .pg[data-theme=light] .card{background:#FFFFFF;border-color:rgba(26,23,34,.07);box-shadow:0 1px 2px rgba(60,44,100,.04),0 12px 32px rgba(60,44,100,.07)}.pg[data-theme=light] .tag{background:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(26,23,34,.08)}.pg[data-theme=light] .b-ghost{background:#FFFFFF;border-color:rgba(26,23,34,.12)}.pg[data-theme=light] .tile{border-color:#FFFFFF;border-width:3px}.pg[data-theme=light] .ring{border-color:rgba(91,63,208,.25)}
-.pg{transition:background-color .5s,color .5s}.pg .logo-l{display:none}.pg[data-theme=light] .logo-l{display:block}.pg[data-theme=light] .logo-d{display:none}
+.pg{transition:background-color .5s,color .5s}
 .pg[data-theme=light] .b-main{box-shadow:inset 0 0 0 1px rgba(23,21,31,.12)}.pg[data-theme=light] .b-main:hover{background:#FFDF5C}
 .nav-menu{display:none}.m-sheet{display:none}
 /* hero: while the hero is behind the header it is solid, so nothing is re-blurred on scroll */
@@ -140,7 +139,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #FFE9
 .pg[lang=bn] h1.hd,.pg[lang=bn] h2.hd,.pg[lang=bn] .serif,.pg[lang=ar] h1.hd,.pg[lang=ar] h2.hd,.pg[lang=ar] .serif{font-weight:700!important;font-synthesis-weight:none}
 
 .ic-sun,.ic-moon,.ic-open,.ic-close{display:flex}.pg[data-theme=light] .ic-sun{display:none}.pg:not([data-theme=light]) .ic-moon{display:none}.ic-close{display:none}.pg[data-menu=open] .ic-close{display:flex}.pg[data-menu=open] .ic-open{display:none}.pg:not([data-menu=open]) .m-sheet{display:none!important}
+/* logo marks behind sections */
+#offer,#feed,#vets{position:relative;isolation:isolate}#join .card{isolation:isolate}
+.brand-xl .brand-name{background:linear-gradient(90deg,#C9B8FF 0 25%,#A8F0D1 45%,#FFE98A 62%,#FFC4A8 80%,#FFB8DA);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .04em .12em 0}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&text=Petto&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/brand.css">
 </head>
 <body>
 <div class="pg" id="root" data-theme="dark" dir="ltr" lang="en" style="font-family: 'Inter', sans-serif; color: var(--text); background: var(--bg); overflow-x: clip; min-width: 0">
@@ -149,7 +153,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #FFE9
 <!-- NAV -->
 <header style="position: sticky; top: 0; z-index: 30; background: var(--nav); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(var(--fg),.06)">
 <nav class="wrap" aria-label="Main" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; flex-wrap: wrap">
-<a href="#top" aria-label="Petto home" style="display: flex"><img class="logo-d" src="/assets/logo/petto-logo-white.svg" alt="Petto" style="height: 30px; width: auto"><img class="logo-l" src="/assets/logo/petto-logo-dark.svg" alt="Petto" style="height: 30px; width: auto"></a>
+<a href="#top" aria-label="Petto home" style="display: flex"><span class="brand brand-nav"><span class="brand-name">Petto</span></span></a>
 <div class="nav-links" id="navLinks" style="display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: rgba(var(--fg),.04); font: 600 12px 'Inter', sans-serif; letter-spacing: .06em; text-transform: uppercase; flex-wrap: wrap">
 
 </div>
@@ -208,7 +212,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #FFE9
 <div id="heroPhone" style="position: absolute; left: 50%; top: 160px; z-index: 2; margin-left: -140px"><div class="rise">
 <div class="phone" role="img" aria-label="Petto home screen: a pet card, quick actions and a verified vet nearby">
 <div style="padding: 18px 16px">
-<div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px"><div><div style="font-size: 12px; color: var(--quiet)">Good evening</div><div style="font: 600 20px 'Inter Tight', sans-serif">Hi, Nadia</div></div><div style="width: 34px; height: 34px; border-radius: 50%; background: #FFB8DA"></div></div>
+<div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px"><div><div style="font-size: 12px; color: var(--quiet)">Good evening</div><div style="font: 600 20px 'Inter Tight', sans-serif">Hi, Nadia</div></div><div class="app-icon"></div></div>
 <div style="margin-top: 16px; border-radius: 20px; padding: 14px; background: #C9B8FF; color: #0B0B12; display: flex; gap: 12px; align-items: center"><div style="width: 48px; height: 48px; border-radius: 14px; background: #fff"></div><div><div style="font-weight: 700; font-size: 16px">Mishti</div><div style="font-size: 12px; font-weight: 500">Cat · 2 years · Main pet</div></div></div>
 <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 14px; text-align: center; font-size: 10px; font-weight: 600; color: var(--text4)">
 <div><div style="height: 46px; border-radius: 14px; background: rgba(255,184,218,.18)"></div><div style="margin-top: 6px">Moment</div></div>
@@ -235,6 +239,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #FFE9
 
 <!-- WHAT PETTO GIVES YOU: smooth stacking photo cards -->
 <section id="offer" class="wrap" style="padding-top: 80px; padding-bottom: 40px; max-width: 1320px">
+<div class="mark" aria-hidden="true" style="width: min(520px, 80vw); left: -90px; top: 10px; transform: rotate(-14deg)"></div>
 <h2 class="hd" style="font-size: clamp(40px, 5vw, 64px); text-align: center; text-wrap: balance"><span data-t="offerH2">Everything pets need.</span> <span style="color: var(--t-lav)"><span data-t="offerH2b">Free for everyone, always.</span></span></h2>
 <p style="text-align: center; color: var(--muted); font-size: 18px; line-height: 1.55; margin: 16px auto 0; max-width: 560px; text-wrap: balance"><span data-t="offerSub">Petto is free for pet owners, vets and pet lovers, and it always will be.</span></p>
 <div style="margin-top: 64px; display: flex; flex-direction: column; gap: 40px">
@@ -263,6 +268,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #FFE9
 
 <!-- THE FEED -->
 <section id="feed" class="wrap sec" style="padding-top: 104px">
+<div class="mark" aria-hidden="true" style="width: min(620px, 90vw); right: -140px; top: 60px; transform: rotate(14deg)"></div>
 <div class="feed-row" style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
 <div style="flex: 1 1 400px; min-width: 0">
 <span class="tag"><span data-t="fTag">The feed</span></span>
@@ -289,6 +295,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #FFE9
 <!-- INSIDE THE APP: pinned, the phone screen changes as you scroll -->
 <section id="app" class="app-sec" style="position: relative; height: 3400px; margin-top: 120px">
 <div id="appPin" style="position: sticky; top: 72px; height: min(860px, calc(100vh - 72px)); overflow: hidden; display: flex; align-items: center">
+<div class="mark" aria-hidden="true" style="width: min(640px, 90vw); left: -160px; bottom: -90px; z-index: 0; transform: rotate(-10deg)"></div>
 <div aria-hidden="true" class="app-glow" id="appGlow" style="position: absolute; right: 8%; top: 50%; width: 760px; height: 760px; margin-top: -380px; border-radius: 50%; background: radial-gradient(closest-side, rgba(201,184,255,.32), transparent); transition: background .8s"></div>
 <div class="wrap app-row" style="width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 48px; position: relative">
 <div class="app-copy" style="flex: 1 1 420px; min-width: 0">
@@ -348,6 +355,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #FFE9
 
 <!-- FOR VETS -->
 <section id="vets" class="wrap sec" style="padding-top: 140px">
+<div class="mark" aria-hidden="true" style="width: min(480px, 75vw); right: -110px; top: 70px; transform: rotate(12deg)"></div>
 <div style="text-align: center">
 <span class="tag"><span data-t="vTag">For vets and clinics</span></span>
 <h2 class="hd" style="font-size: clamp(40px, 5vw, 64px); margin-top: 18px"><span data-t="vH2a">Be the vet pet owners</span> <span style="color: var(--t-mint)"><span data-t="vH2b">trust.</span></span></h2>
@@ -416,6 +424,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #FFE9
 <footer id="join" class="foot" style="--f: 0; margin-top: 160px; position: relative; overflow: hidden">
 <div class="wrap">
 <div class="card" style="padding: clamp(32px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 48px; background: radial-gradient(80% 120% at 100% 100%, rgba(201,184,255,.25), transparent 60%), linear-gradient(160deg,var(--card-a),var(--card-b))">
+<div class="mark" aria-hidden="true" style="width: min(440px, 80%); right: -60px; bottom: -70px; transform: rotate(-12deg)"></div>
 <div style="flex: 1 1 420px; min-width: 0">
 <span class="tag"><span data-t="quizTag">Quick question</span></span>
 <h2 class="hd" style="font-size: clamp(36px, 4.4vw, 56px); margin-top: 18px"><span data-t="quizH">Which pet person are you?</span></h2>
@@ -442,7 +451,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #FFE9
 <div class="foot-hello" style="text-align: right"><span style="color: var(--quiet); font-size: 12px; font-weight: 700; letter-spacing: .1em"><span data-t="hello">SAY HELLO</span></span><div style="margin-top: 12px"><a href="mailto:support@petto.live" class="hd" style="font-size: 26px; color: var(--t-butter); text-decoration: none">support@petto.live</a></div><div style="margin-top: 10px; color: var(--quiet); font-size: 14px">English · <span style="font-family: 'Hind Siliguri', sans-serif">বাংলা</span> · <span style="font-family: 'IBM Plex Sans Arabic', sans-serif">العربية</span></div></div>
 </div>
 </div>
-<div role="img" aria-label="Petto" style="margin: 72px auto 0; max-width: 980px; padding: 0 24px; box-sizing: border-box; transform: translateY(calc((1 - var(--f)) * 24%)); opacity: calc(.3 + var(--f) * .55)"><div class="biglogo"></div></div>
+<div role="img" aria-label="Petto" style="margin: 72px auto 0; max-width: 980px; padding: 0 24px; box-sizing: border-box; transform: translateY(calc((1 - var(--f)) * 24%)); opacity: calc(.3 + var(--f) * .55)"><div class="brand brand-xl"><span class="brand-name">Petto</span></div></div>
 <div class="wrap" style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 18px; padding-bottom: 28px; font-size: 13px; color: var(--quiet)"><span><span data-t="copy">© 2026 Petto</span></span><span><span data-t="made">Made with love for every pet in Bangladesh</span></span></div>
 </footer>
 </div>

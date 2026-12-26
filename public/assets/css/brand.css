@@ -1,0 +1,20 @@
+/* Petto logo: the icon mark followed by the name set in Fraunces. */
+.brand{display:inline-flex;align-items:center;gap:.22em;direction:ltr;color:var(--text);line-height:1;white-space:nowrap}
+.brand.brand.brand.brand.brand,.brand.brand.brand.brand.brand .brand-name{font-family:'Fraunces',Georgia,serif!important;font-weight:600;font-optical-sizing:auto;letter-spacing:-.01em!important}
+.brand::before,.mark,.app-icon::before{content:'';display:block;flex:none;background:#FFA58A;-webkit-mask:url(/assets/logo/petto-mark.png) center/contain no-repeat;mask:url(/assets/logo/petto-mark.png) center/contain no-repeat}
+.brand::before{width:1.05em;height:1.05em}
+.brand-nav{font-size:29px}
+
+/* Footer signature */
+.brand-xl{display:flex;justify-content:center;font-size:clamp(72px,19vw,260px)}
+
+/* Large faint marks behind sections: static, so they cost nothing while scrolling */
+.mark{position:absolute;pointer-events:none;z-index:-1;opacity:.075;aspect-ratio:1}
+.pg[data-theme=light] .mark{opacity:.13}
+
+/* App icon, as used inside the phone screens */
+.app-icon{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:#FFA58A;flex:none}
+.app-icon::before{width:24px;height:24px;background:#fff}
+
+/* the logo is a link in the header: no underline */
+a[aria-label="Petto home"]{text-decoration:none}

@@ -16,7 +16,7 @@ html{background:#0B0B12}html[data-theme=light]{background:#F4F1EC}
 body{margin:0;background:#0B0B12}
 .pg,.phone{--bg:#0B0B12;--card-a:#1C1C28;--card-b:#13131C;--surf:#15151F;--surf2:#181822;--deep:#0E0E15;--text:#F5F4FA;--text2:#E5E3F0;--text3:#D9D6EE;--text4:#C9C7D9;--muted:#A3A1B5;--quiet:#8E8CA3;--fg:255,255,255;--nav:rgba(11,11,18,.72);--glass:rgba(21,21,31,.82);--shadow:rgba(0,0,0,.45);--t-lav:#C9B8FF;--t-mint:#A8F0D1;--t-butter:#FFE98A;--t-peach:#FFC4A8;--t-pink:#FFB8DA;--t-sky:#B5D8FF;--logo-grey:#9C9AB0;--frame:#2A2A36;--frame2:#3A3A48;--phone-shadow:rgba(0,0,0,.6)}
 .pg[data-theme=light],.pg[data-theme=light] .phone{--bg:#F4F1EC;--card-a:#FFFFFF;--card-b:#FFFFFF;--surf:#FFFFFF;--surf2:#F4F1F6;--deep:#FFFFFF;--text:#1A1722;--text2:#2A2733;--text3:#3A3644;--text4:#4B4757;--muted:#5C5868;--quiet:#6D6979;--fg:26,23,34;--nav:rgba(244,241,236,.82);--glass:rgba(255,255,255,.9);--shadow:rgba(60,44,100,.14);--t-lav:#5B3FD0;--t-mint:#0C7A52;--t-butter:#8A6400;--t-peach:#B04A1E;--t-pink:#A8326C;--t-sky:#2462A8;--logo-grey:#1A1722;--frame:#E9E5EE;--frame2:#D6D0DE;--phone-shadow:rgba(60,44,100,.22)}
-.pg{transition:background-color .5s,color .5s}.pg .logo-l{display:none}.pg[data-theme=light] .logo-l{display:block}.pg[data-theme=light] .logo-d{display:none}
+.pg{transition:background-color .5s,color .5s}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px;box-sizing:border-box}
 .serif{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-variation-settings:normal;letter-spacing:-0.01em;line-height:1.02;text-wrap:balance;margin:0}
 .h3{font:600 24px/1.25 'Inter Tight',sans-serif;letter-spacing:-0.02em;margin:0;color:var(--text)}
@@ -36,19 +36,20 @@ body{margin:0;background:#0B0B12}
 .dot{width:36px;height:36px;border-radius:50%;flex-shrink:0}
 .pill{font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;color:#0B0B12;display:inline-block}
 .phone{width:240px;height:500px;border-radius:38px;background:var(--deep);border:6px solid var(--frame);box-shadow:0 0 0 1px var(--frame2),0 30px 60px var(--phone-shadow);box-sizing:border-box;overflow:hidden;color:var(--text);flex-shrink:0;position:relative;font-family:'Inter',sans-serif}
-.biglogo{-webkit-mask:url(/assets/logo/petto-logo-white.svg) center/contain no-repeat;mask:url(/assets/logo/petto-logo-white.svg) center/contain no-repeat;background:var(--logo-grey);aspect-ratio:222/85;width:100%}
 .faq-a{display:grid;transition:grid-template-rows .6s cubic-bezier(.2,.8,.2,1),opacity .5s}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #FFE98A;outline-offset:3px}
 @media (max-width: 900px){.top-links{display:none!important}.split{flex-direction:column!important;align-items:stretch!important}.split.rev{flex-direction:column!important}.hero-h{font-size:48px!important}}
 @media (max-width: 640px){.wrap{padding-left:20px;padding-right:20px}.top-cta{display:none!important}.hero-h{font-size:40px!important}.hero{padding-top:48px!important}.sec{padding-top:72px!important}.foot-cols{flex-direction:column}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&text=Petto&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/brand.css">
 </head>
 <body>
 <div class="pg" data-theme="dark" data-page="NotFound" style="font-family: 'Inter', sans-serif; color: var(--text); background: var(--bg); min-width: 0; overflow-x: clip">
 <script>(function(){var p=document.currentScript.parentNode;try{var t=localStorage.getItem("petto-theme");p.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}})()</script>
 <header style="position: sticky; top: 0; z-index: 30; background: var(--nav); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(var(--fg),.06)">
 <nav class="wrap" aria-label="Main" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px">
-<a href="/" aria-label="Petto home" style="display: flex"><img class="logo-d" src="/assets/logo/petto-logo-white.svg" alt="Petto" style="height: 30px; width: auto"><img class="logo-l" src="/assets/logo/petto-logo-dark.svg" alt="Petto" style="height: 30px; width: auto"></a>
+<a href="/" aria-label="Petto home" style="display: flex"><span class="brand brand-nav"><span class="brand-name">Petto</span></span></a>
 <div class="top-links" style="display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: rgba(var(--fg),.04); font: 600 12px 'Inter', sans-serif; letter-spacing: .06em; text-transform: uppercase">
 <a href="/features/" style="padding: 10px 14px; color: var(--muted); text-decoration: none">Features</a>
 <a href="/app/" style="padding: 10px 14px; color: var(--muted); text-decoration: none">Inside the app</a>
@@ -82,7 +83,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <div><span style="color: var(--quiet); font-size: 12px; font-weight: 700; letter-spacing: .1em">SAY HELLO</span><div style="margin-top: 12px"><a href="mailto:support@petto.live" style="font: 600 24px 'Inter Tight', sans-serif; color: var(--t-butter); text-decoration: none">support@petto.live</a></div></div>
 </div>
 </div>
-<div role="img" aria-label="Petto" style="max-width: 980px; margin: 56px auto 0; padding: 0 24px; opacity: .12; box-sizing: border-box"><div class="biglogo"></div></div>
+<div role="img" aria-label="Petto" style="max-width: 980px; margin: 56px auto 0; padding: 0 24px; opacity: .12; box-sizing: border-box"><div class="brand brand-xl" style="color: var(--logo-grey)"><span class="brand-name">Petto</span></div></div>
 <div class="wrap" style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 18px; padding-bottom: 28px; font-size: 13px; color: var(--quiet)"><span>© 2026 Petto</span><a href="/" style="color: var(--quiet)">Back to petto.live</a></div>
 </footer>
 </div>

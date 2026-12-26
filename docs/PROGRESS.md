@@ -47,3 +47,10 @@ No console errors; `.still`, pause states, header states, grid switch, resize ac
 
 ### Phone testing
 `npx wrangler dev --ip 0.0.0.0`, then open `http://<PC IP address>:8787` on a phone on the same Wi-Fi. Turn the phone's reduce-motion setting off to see the drift.
+
+## Logo refresh (2026-12-26)
+- The wordmark image is replaced by the icon mark plus "Petto" in Fraunces (header and footer, all 11 pages). Shared styles: `public/assets/css/brand.css`.
+- Mark: `public/assets/logo/petto-mark.png`, cropped from `02_android_adaptive_foreground_1024x1024.png`. Favicon now uses it on coral.
+- Landing page: faint static marks behind offer, feed, inside-the-app, vets and the sign-up card; app icon in the hero phone.
+- The old `petto-logo-*.svg` files are no longer referenced by the pages but are kept.
+- Not verified: real phones, Safari, Firefox. The mark is a PNG; an SVG original would be sharper on very large, high-density screens.
