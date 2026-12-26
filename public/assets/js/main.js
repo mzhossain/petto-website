@@ -69,7 +69,7 @@
     applyText(); paintRoot(); paintLangMenu();
     buildNav(); paintNav(); buildGrid(); buildFeedChips(); buildFeedLayers(); paintFeed();
     buildSteps(); paintSteps(); buildFaqs(); paintFaqs(); buildPicks(); paintPicks();
-    update();
+    fitAppPhone(); update();
   }
   $('themeBtn').addEventListener('click', function () {
     state.theme = state.theme === 'dark' ? 'light' : 'dark';
@@ -355,6 +355,19 @@
     $('appPhone').setAttribute('aria-label', 'Petto app screen: ' + L['st' + state.step]);
   }
 
+  /* Phones: size the mockup to the room left between the title and the steps (--ps). */
+  function fitAppPhone() {
+    var pin = els.appPin;
+    if (!pin) return;
+    if (!window.matchMedia('(max-width: 640px)').matches) { pin.style.removeProperty('--ps'); pin.style.removeProperty('--ph'); return; }
+    var h2 = pin.querySelector('.app-copy h2'), row = pin.querySelector('.app-row');
+    var room = pin.clientHeight - h2.offsetHeight - $('steps').offsetHeight - 44; /* row padding and gaps */
+    /* The frame may be as short as 500px (every screen still fits), so its content can be drawn larger. */
+    var s = Math.max(0.56, Math.min(room / 500, (row.clientWidth - 40) / 280, 1.35));
+    pin.style.setProperty('--ps', s.toFixed(3));
+    pin.style.setProperty('--ph', Math.round(Math.max(500, Math.min(580, room / s))) + 'px');
+  }
+
   /* ================= Q&A accordion ================= */
   function buildFaqs() {
     $('faqList').innerHTML = [0, 1, 2, 3, 4].map(function (i) {
@@ -458,6 +471,8 @@
   buildNav(); paintNav(); buildGrid(); buildTiles();
   buildFeedChips(); buildFeedLayers(); paintFeed();
   buildSteps(); paintSteps(); buildFaqs(); paintFaqs(); buildPicks(); paintPicks();
+  fitAppPhone();
+  if (document.fonts) document.fonts.ready.then(fitAppPhone); /* web fonts change the text height */
 
   if (els.hero && window.IntersectionObserver) {
     var th = []; for (var t = 0; t <= 100; t++) th.push(t / 100);
@@ -475,7 +490,7 @@
   window.addEventListener('resize', function () {
     var w = window.innerWidth;
     if (narrow.matches !== builtNarrow || (narrow.matches && w !== builtW)) { builtNarrow = narrow.matches; builtW = w; buildTiles(); }
-    onScroll();
+    fitAppPhone(); onScroll();
   });
   update();
 })();

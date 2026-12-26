@@ -54,3 +54,11 @@ No console errors; `.still`, pause states, header states, grid switch, resize ac
 - Landing page: faint static marks behind offer, feed, inside-the-app, vets and the sign-up card; app icon in the hero phone.
 - The old `petto-logo-*.svg` files are no longer referenced by the pages but are kept.
 - Not verified: real phones, Safari, Firefox. The mark is a PNG; an SVG original would be sharper on very large, high-density screens.
+
+## "Scroll through Petto" on phones (2026-12-26)
+
+- Up to 640px wide only (tablets and desktop unchanged): the title sits at the top of the pinned area, the steps at the bottom, and the phone mockup is scaled to the room between them (`fitAppPhone()` in main.js sets `--ps` and `--ph`).
+- Screen name is 32px (was 22px).
+- The mockup frame is shortened to as little as 500px (of 580) before scaling; no screen content is clipped.
+- Phone mockup width, before to after: 390x844 224 to 320, 430x932 224 to 369, 390x664 224 to 219, 360x640 224 to 206, 320x568 224 to 165. On the short sizes the old layout ran off the bottom of the screen; it now fits.
+- Checked in headless Edge: en/bn/ar, console errors, resize between desktop and mobile. Not checked: real phones, Safari, landscape.

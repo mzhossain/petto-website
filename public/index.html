@@ -89,6 +89,15 @@ header.at-top{background:transparent!important;border-bottom-color:transparent!i
 .faq-sec{gap:28px!important}.faq-head{position:static!important}.faq-p{padding-right:0!important;font-size:16px!important}.faq-q{padding:22px 0!important;font-size:20px!important}
 .foot{margin-top:96px!important}.foot-hello{text-align:left!important}
 }
+@media (max-width: 640px){
+#appPin{align-items:stretch!important;height:calc(100vh - 72px)!important;height:calc(100dvh - 72px)!important;max-height:1000px}
+.app-row{justify-content:flex-start!important;gap:12px!important;padding-top:8px;padding-bottom:12px}
+.app-phone{width:calc(280px * var(--ps,.8))!important;height:calc(var(--ph,580px) * var(--ps,.8))!important;margin:auto!important}
+.app-phone .phone{height:var(--ph,580px);transform:scale(var(--ps,.8))!important}
+.app-copy ol{display:grid!important;margin:0!important}
+.step{grid-area:1/1}.step[data-on=false]{display:block!important;visibility:hidden}.step[data-on=false] .step-body{display:block}
+.step .hd{font-size:32px!important;line-height:1.15}.step .s-fill{position:relative}.step div div:last-child{margin-top:10px!important}
+}
 .pg[lang=bn],.pg[lang=bn] *:not(.phone):not(.phone *){font-family:'Inter','Hind Siliguri',sans-serif!important;letter-spacing:0!important}.pg[lang=bn] .hd:not(.phone *),.pg[lang=bn] .hd:not(.phone *) *{font-family:'Inter Tight','Hind Siliguri',sans-serif!important}.pg[lang=bn] h1.hd,.pg[lang=bn] h1.hd *,.pg[lang=bn] h2.hd,.pg[lang=bn] h2.hd *,.pg[lang=bn] .serif,.pg[lang=bn] .serif *{font-family:'DM Serif Display','Hind Siliguri',Georgia,serif!important}
 .pg[lang=ar],.pg[lang=ar] *:not(.phone):not(.phone *){font-family:'Inter','IBM Plex Sans Arabic',sans-serif!important;letter-spacing:0!important}.pg[lang=ar] .hd:not(.phone *),.pg[lang=ar] .hd:not(.phone *) *{font-family:'Inter Tight','IBM Plex Sans Arabic',sans-serif!important}.pg[lang=ar] h1.hd,.pg[lang=ar] h1.hd *,.pg[lang=ar] h2.hd,.pg[lang=ar] h2.hd *,.pg[lang=ar] .serif,.pg[lang=ar] .serif *{font-family:'DM Serif Display','IBM Plex Sans Arabic',Georgia,serif!important}
 .pg[lang=bn] .hd,.pg[lang=ar] .hd{line-height:1.28!important}.pg[lang=bn] h1.hd span,.pg[lang=bn] h2.hd span,.pg[lang=ar] h1.hd span,.pg[lang=ar] h2.hd span{font-style:normal}
