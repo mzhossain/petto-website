@@ -89,3 +89,24 @@ Replaces the fade and text placement notes in the WEB-2 section above.
 - Above 1000px the text sits on the empty side of the artwork (narrower column up to 1200px; card 3 is lifted to clear the lamp and cat).
 - At 1000px and below the artwork is on top and the text below it on the card colour; cards are taller than before and stick a little higher on the screen.
 - Not checked: real phones, Safari, Firefox.
+
+## WEB-3: animated screen in the hero phone (2026-12-27)
+
+### Changes
+- `public/index.html`: hero `.phone` content replaced by the `.pa-screen` markup; `pa-` CSS copied unchanged from `petto-website-source/phone/petto-phone-screen.html`; screen radius 37px; new aria-label (English only, this label was never translated).
+- Pausing uses WEB-1's `#top.still` (scrolling until 150ms after, and hero off screen), plus `#top.tab-hidden`, set in `public/assets/js/main.js` on `visibilitychange`.
+- Reduced motion: the source rule holds every `pa-` animation on its first frame.
+
+### Checked (headless Edge)
+- 1440px dark/light/ar and 390px en/ar: screen 266x566 sits exactly inside the 7px frame, artwork not mirrored, no console errors.
+- All 35 animations pause while scrolling, off screen and in a hidden tab (hidden state simulated), and resume from the held time.
+- Reduced motion: held at time 0, screen looks complete.
+- Blur on `.pa-shade`, no CPU throttle: median frame gap 16.7ms with and without it (390px, one run each; frames over 20ms while scrolling 5 with, 2 without). No sign of a problem. 4x throttle runs were too noisy to compare, and repeat runs stalled.
+
+### Found, not changed
+- Arabic at 390px: the hero phone sits against the left edge instead of centred. The committed version does the same.
+- `.app-icon` styles in `brand.css` now have no user in the hero.
+
+### Not verified
+- No real phone, Safari/iOS or Firefox.
+- No "UI task checklist" section exists in `CLAUDE.md`.

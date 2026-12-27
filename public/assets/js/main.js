@@ -485,6 +485,15 @@
     }, { threshold: th }).observe(els.hero);
   }
   window.addEventListener('scroll', onPageScroll, { passive: true });
+  /* Hidden tabs get no animation frames, so the class is set here and styles are flushed at once. */
+  function onVisibility() {
+    if (!els.hero) return;
+    els.hero.classList.toggle('tab-hidden', document.hidden);
+    var sway = els.hero.querySelector('.pa-sway');
+    if (sway) window.getComputedStyle(sway).getPropertyValue('animation-play-state');
+  }
+  document.addEventListener('visibilitychange', onVisibility);
+  onVisibility();
   /* Rebuild the tiles when crossing 640px, or when a phone's width changes (not on URL-bar height changes). */
   var builtNarrow = narrow.matches, builtW = window.innerWidth;
   window.addEventListener('resize', function () {
