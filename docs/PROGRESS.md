@@ -119,3 +119,7 @@ Replaces the fade and text placement notes in the WEB-2 section above.
 - Only transform and opacity are animated. One filter (the logo shadow blur, as before). Nothing external.
 - Code check only: new CSS and markup appear once each, no duplicate or unused `pa-` keyframes. Not tested in a browser or for performance (as asked).
 - No "UI task checklist" section exists in `CLAUDE.md`.
+
+## Hero grid toggle removed (2026-12-27)
+- The Masonry/Squares switch is gone from `public/index.html` and `main.js`; tiles are always Masonry. The Squares layout code and the `grid*` strings remain, unused.
+- Code check only, no browser test by Claude.

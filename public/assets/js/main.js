@@ -67,7 +67,7 @@
     state.lang = code; state.langMenu = false; state.menu = false;
     store.set('petto-lang', code);
     applyText(); paintRoot(); paintLangMenu();
-    buildNav(); paintNav(); buildGrid(); buildFeedChips(); buildFeedLayers(); paintFeed();
+    buildNav(); paintNav(); buildFeedChips(); buildFeedLayers(); paintFeed();
     buildSteps(); paintSteps(); buildFaqs(); paintFaqs(); buildPicks(); paintPicks();
     fitAppPhone(); update();
   }
@@ -239,25 +239,6 @@
     heroRows = rows.map(function (row, i) { return { el: host.children[i], sx: row.sx, sy: row.sy }; });
     paintHero();
   }
-  function buildGrid() {
-    $('gridBtns').innerHTML = [['masonry', L.gridMasonry], ['squares', L.gridSquares]].map(function (g) {
-      return '<button type="button" data-grid="' + g[0] + '" style="min-height: 40px; padding: 0 16px; border-radius: 999px; border: 0; font: 600 13px \'Inter\', sans-serif; cursor: pointer; transition: background .3s, color .3s">' + esc(g[1]) + '</button>';
-    }).join('');
-    paintGrid();
-  }
-  function paintGrid() {
-    Array.prototype.forEach.call($('gridBtns').children, function (b) {
-      var on = b.getAttribute('data-grid') === state.grid;
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      b.style.background = on ? '#FFE98A' : 'transparent'; b.style.color = on ? '#0B0B12' : 'var(--text4)';
-    });
-  }
-  $('gridBtns').addEventListener('click', function (e) {
-    var b = e.target.closest ? e.target.closest('[data-grid]') : null;
-    if (!b || b.getAttribute('data-grid') === state.grid) return;
-    state.grid = b.getAttribute('data-grid'); paintGrid(); buildTiles();
-  });
-
   /* ================= feed ================= */
   var POSTS = [
     ['moment', '8db092cfb368f2fc8b9492edcdfc5ef7', 'Mishti', 'Mirpur', 'ps1', null, 300],
@@ -468,7 +449,7 @@
 
   /* ================= start ================= */
   applyText(); paintRoot();
-  buildNav(); paintNav(); buildGrid(); buildTiles();
+  buildNav(); paintNav(); buildTiles();
   buildFeedChips(); buildFeedLayers(); paintFeed();
   buildSteps(); paintSteps(); buildFaqs(); paintFaqs(); buildPicks(); paintPicks();
   fitAppPhone();
