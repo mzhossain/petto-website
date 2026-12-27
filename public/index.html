@@ -157,37 +157,37 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #FFE9
 #offer,#feed,#vets{position:relative;isolation:isolate}#join .card{isolation:isolate}
 .brand-xl .brand-name{background:linear-gradient(90deg,#C9B8FF 0 25%,#A8F0D1 45%,#FFE98A 62%,#FFC4A8 80%,#FFB8DA);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .04em .12em 0}
 /* Petto phone screen, 266 x 566. Only transform and opacity are animated. */
-.pa-screen{position:relative;width:266px;height:566px;overflow:hidden;border-radius:var(--pa-radius,40px);background:#D5DBFF;contain:strict;isolation:isolate;pointer-events:none;direction:ltr}
+.pa-screen{position:relative;width:266px;height:566px;overflow:hidden;border-radius:var(--pa-radius,40px);background:#B8C0F9;contain:strict;isolation:isolate;pointer-events:none;direction:ltr}
 .pa-screen *,.pa-screen *::before{box-sizing:border-box;margin:0;padding:0}
 .pa-defs{position:absolute;width:0;height:0}
 .pa-blob,.pa-logo,.pa-ribbons,.pa-waves,.pa-wave,.pa-spark{position:absolute;display:block}
-.pa-blob{animation:pa-drift 12s linear infinite}
-.pa-ribbons{left:-30px;top:-30px;width:326px;height:626px;max-width:none;overflow:visible;fill:none;stroke:#fff;stroke-linecap:round;animation:pa-ribbons 12s cubic-bezier(.37,0,.63,1) -4s infinite alternate}
+.pa-blob{animation:pa-drift var(--pa-flow,8s) linear infinite}
+.pa-ribbons{left:-30px;top:-30px;width:326px;height:626px;max-width:none;overflow:visible;fill:none;stroke:#fff;stroke-linecap:round;animation:pa-ribbons 6s cubic-bezier(.37,0,.63,1) -2s infinite alternate}
 .pa-logo{animation:pa-orbit 24s linear infinite reverse}
 .pa-sway{position:absolute;inset:0;animation:pa-sway 12s cubic-bezier(.37,0,.63,1) infinite alternate}
 .pa-mark,.pa-shade{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;overflow:visible;fill:currentColor;color:#fff}
-.pa-shade{top:4.5%;color:#5B4A86;opacity:.36;filter:blur(5.5px)}
-.pa-pulse{animation:pa-pulse 4s cubic-bezier(.37,0,.63,1) -1s infinite}
+.pa-shade{top:3.2%;color:#4A3890;opacity:.24;filter:blur(6px)}
+.pa-pulse{animation:pa-pulse 3s cubic-bezier(.37,0,.63,1) -.8s infinite}
 .pa-waves{left:133px;top:263px;width:0;height:0}
-.pa-wave{left:-100px;top:-104px;width:200px;height:208px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,0) 18%,rgba(255,252,244,.1) 32%,rgba(255,252,244,.32) 46%,rgba(255,252,244,.56) 59%,rgba(255,252,244,.62) 66%,rgba(255,252,244,.5) 74%,rgba(255,252,244,.24) 85%,rgba(255,252,244,.07) 94%,rgba(255,255,255,0) 100%);animation:pa-wave 8s linear infinite}
-.pa-wave-2{animation-delay:-4s}
-.pa-spark{left:calc(var(--pa-s)/-2);top:calc(var(--pa-s)/-2);width:var(--pa-s);height:var(--pa-s);border-radius:50%;background:radial-gradient(closest-side,#fff 0 22%,rgba(255,255,255,.5) 45%,rgba(255,255,255,0));animation:pa-spark 12s linear infinite}
-.pa-blob-sky{left:91.64px;top:16.36px;width:348.73px;height:318.4px;background:radial-gradient(closest-side,rgba(166,207,255,1) 0%,rgba(166,207,255,0.97) 20%,rgba(166,207,255,0.88) 35%,rgba(166,207,255,0.72) 48%,rgba(166,207,255,0.52) 60%,rgba(166,207,255,0.32) 72%,rgba(166,207,255,0.14) 84%,rgba(166,207,255,0.04) 93%,rgba(166,207,255,0) 100%);--pa-tilt:-20deg;--pa-r:31.92px;--pa-e:1.17;--pa-i:0.86;animation-duration:12s;animation-delay:-1.2s}
-.pa-blob-mint{left:-158.4px;top:144.01px;width:348.73px;height:297.18px;background:radial-gradient(closest-side,rgba(166,245,220,1) 0%,rgba(166,245,220,0.97) 20%,rgba(166,245,220,0.88) 35%,rgba(166,245,220,0.72) 48%,rgba(166,245,220,0.52) 60%,rgba(166,245,220,0.32) 72%,rgba(166,245,220,0.14) 84%,rgba(166,245,220,0.04) 93%,rgba(166,245,220,0) 100%);--pa-tilt:15deg;--pa-r:31.92px;--pa-e:1;--pa-i:1;animation-duration:12s;animation-delay:-6.6s}
-.pa-blob-lilac{left:81px;top:201.76px;width:348.73px;height:288.08px;background:radial-gradient(closest-side,rgba(192,169,255,0.95) 0%,rgba(192,169,255,0.92) 20%,rgba(192,169,255,0.84) 35%,rgba(192,169,255,0.68) 48%,rgba(192,169,255,0.49) 60%,rgba(192,169,255,0.3) 72%,rgba(192,169,255,0.13) 84%,rgba(192,169,255,0.04) 93%,rgba(192,169,255,0) 100%);--pa-tilt:-25deg;--pa-r:34.58px;--pa-e:0.92;--pa-i:1.08;animation-duration:12s;animation-delay:-3.6s}
-.pa-blob-blue{left:-147.76px;top:356.04px;width:348.73px;height:288.08px;background:radial-gradient(closest-side,rgba(156,200,255,1) 0%,rgba(156,200,255,0.97) 20%,rgba(156,200,255,0.88) 35%,rgba(156,200,255,0.72) 48%,rgba(156,200,255,0.52) 60%,rgba(156,200,255,0.32) 72%,rgba(156,200,255,0.14) 84%,rgba(156,200,255,0.04) 93%,rgba(156,200,255,0) 100%);--pa-tilt:-20deg;--pa-r:37.24px;--pa-e:0.71;--pa-i:1.4;animation-duration:12s;animation-delay:-9s}
-.pa-blob-rose{left:85.52px;top:416.02px;width:318.4px;height:242.59px;background:radial-gradient(closest-side,rgba(255,180,204,1) 0%,rgba(255,180,204,0.97) 20%,rgba(255,180,204,0.88) 35%,rgba(255,180,204,0.72) 48%,rgba(255,180,204,0.52) 60%,rgba(255,180,204,0.32) 72%,rgba(255,180,204,0.14) 84%,rgba(255,180,204,0.04) 93%,rgba(255,180,204,0) 100%);--pa-tilt:-30deg;--pa-r:31.92px;--pa-e:1;--pa-i:1;animation-duration:12s;animation-delay:-0.6s}
-.pa-blob-pink{left:-172.77px;top:-80.2px;width:409.37px;height:288.08px;background:radial-gradient(closest-side,rgba(255,178,194,1) 0%,rgba(255,178,194,0.97) 20%,rgba(255,178,194,0.88) 35%,rgba(255,178,194,0.72) 48%,rgba(255,178,194,0.52) 60%,rgba(255,178,194,0.32) 72%,rgba(255,178,194,0.14) 84%,rgba(255,178,194,0.04) 93%,rgba(255,178,194,0) 100%);--pa-tilt:-18deg;--pa-r:37.24px;--pa-e:0.86;--pa-i:1.17;animation-duration:12s;animation-delay:-4.8s}
-.pa-blob-butter{left:100.68px;top:-99.32px;width:288.08px;height:188.01px;background:radial-gradient(closest-side,rgba(255,223,120,0.95) 0%,rgba(255,223,120,0.92) 20%,rgba(255,223,120,0.84) 35%,rgba(255,223,120,0.68) 48%,rgba(255,223,120,0.49) 60%,rgba(255,223,120,0.3) 72%,rgba(255,223,120,0.13) 84%,rgba(255,223,120,0.04) 93%,rgba(255,223,120,0) 100%);--pa-tilt:20deg;--pa-r:37.24px;--pa-e:0.5;--pa-i:2;animation-duration:12s;animation-delay:-7.2s}
+.pa-wave{left:-100px;top:-104px;width:200px;height:208px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,0) 18%,rgba(255,252,244,.1) 32%,rgba(255,252,244,.38) 46%,rgba(255,252,244,.68) 59%,rgba(255,252,244,.76) 66%,rgba(255,252,244,.6) 74%,rgba(255,252,244,.29) 85%,rgba(255,252,244,.07) 94%,rgba(255,255,255,0) 100%);animation:pa-wave 6s linear -.4s infinite}
+.pa-wave-2{animation-delay:-3.4s}
+.pa-spark{left:calc(var(--pa-s)/-2);top:calc(var(--pa-s)/-2);width:var(--pa-s);height:var(--pa-s);border-radius:50%;background:radial-gradient(closest-side,#fff 0 22%,rgba(255,255,255,.5) 45%,rgba(255,255,255,0));animation:pa-spark 8s linear infinite}
+.pa-blob-sky{left:85.52px;top:10.77px;width:360.96px;height:329.57px;background:radial-gradient(closest-side,rgba(139,188,252,1) 0%,rgba(139,188,252,0.97) 20%,rgba(139,188,252,0.88) 35%,rgba(139,188,252,0.72) 48%,rgba(139,188,252,0.52) 60%,rgba(139,188,252,0.32) 72%,rgba(139,188,252,0.14) 84%,rgba(139,188,252,0.04) 93%,rgba(139,188,252,0) 100%);--pa-tilt:-20deg;--pa-r:47.88px;--pa-e:1.17;--pa-i:0.86;animation-delay:-0.8s}
+.pa-blob-mint{left:-164.52px;top:138.8px;width:360.96px;height:307.6px;background:radial-gradient(closest-side,rgba(133,230,202,1) 0%,rgba(133,230,202,0.97) 20%,rgba(133,230,202,0.88) 35%,rgba(133,230,202,0.72) 48%,rgba(133,230,202,0.52) 60%,rgba(133,230,202,0.32) 72%,rgba(133,230,202,0.14) 84%,rgba(133,230,202,0.04) 93%,rgba(133,230,202,0) 100%);--pa-tilt:15deg;--pa-r:47.88px;--pa-e:1;--pa-i:1;animation-delay:-4.4s;animation-direction:reverse}
+.pa-blob-lilac{left:74.88px;top:196.71px;width:360.96px;height:298.19px;background:radial-gradient(closest-side,rgba(170,143,248,0.95) 0%,rgba(170,143,248,0.92) 20%,rgba(170,143,248,0.84) 35%,rgba(170,143,248,0.68) 48%,rgba(170,143,248,0.49) 60%,rgba(170,143,248,0.3) 72%,rgba(170,143,248,0.13) 84%,rgba(170,143,248,0.04) 93%,rgba(170,143,248,0) 100%);--pa-tilt:-25deg;--pa-r:51.87px;--pa-e:0.92;--pa-i:1.08;animation-delay:-2.4s}
+.pa-blob-blue{left:-153.88px;top:350.99px;width:360.96px;height:298.19px;background:radial-gradient(closest-side,rgba(130,180,250,1) 0%,rgba(130,180,250,0.97) 20%,rgba(130,180,250,0.88) 35%,rgba(130,180,250,0.72) 48%,rgba(130,180,250,0.52) 60%,rgba(130,180,250,0.32) 72%,rgba(130,180,250,0.14) 84%,rgba(130,180,250,0.04) 93%,rgba(130,180,250,0) 100%);--pa-tilt:-20deg;--pa-r:55.86px;--pa-e:0.71;--pa-i:1.4;animation-delay:-6s;animation-direction:reverse}
+.pa-blob-rose{left:79.93px;top:411.77px;width:329.57px;height:251.1px;background:radial-gradient(closest-side,rgba(252,156,188,1) 0%,rgba(252,156,188,0.97) 20%,rgba(252,156,188,0.88) 35%,rgba(252,156,188,0.72) 48%,rgba(252,156,188,0.52) 60%,rgba(252,156,188,0.32) 72%,rgba(252,156,188,0.14) 84%,rgba(252,156,188,0.04) 93%,rgba(252,156,188,0) 100%);--pa-tilt:-30deg;--pa-r:47.88px;--pa-e:1;--pa-i:1;animation-delay:-0.4s}
+.pa-blob-pink{left:-179.95px;top:-85.25px;width:423.74px;height:298.19px;background:radial-gradient(closest-side,rgba(252,157,178,1) 0%,rgba(252,157,178,0.97) 20%,rgba(252,157,178,0.88) 35%,rgba(252,157,178,0.72) 48%,rgba(252,157,178,0.52) 60%,rgba(252,157,178,0.32) 72%,rgba(252,157,178,0.14) 84%,rgba(252,157,178,0.04) 93%,rgba(252,157,178,0) 100%);--pa-tilt:-18deg;--pa-r:55.86px;--pa-e:0.86;--pa-i:1.17;animation-delay:-3.2s}
+.pa-blob-butter{left:95.63px;top:-102.62px;width:298.19px;height:194.61px;background:radial-gradient(closest-side,rgba(255,210,95,0.95) 0%,rgba(255,210,95,0.92) 20%,rgba(255,210,95,0.84) 35%,rgba(255,210,95,0.68) 48%,rgba(255,210,95,0.49) 60%,rgba(255,210,95,0.3) 72%,rgba(255,210,95,0.13) 84%,rgba(255,210,95,0.04) 93%,rgba(255,210,95,0) 100%);--pa-tilt:20deg;--pa-r:55.86px;--pa-e:0.5;--pa-i:2;animation-delay:-4.8s;animation-direction:reverse}
 .pa-logo-low{left:40.23px;top:350.56px;width:338.25px;height:338.25px;--pa-r:17.24px;--pa-e:0.86;--pa-i:1.17;animation-delay:-20.4s}
 .pa-logo-low .pa-sway{--pa-from:-33deg;--pa-to:-15deg;animation-delay:-12.6s}
-.pa-logo-low .pa-mark{color:#8A5CF0;--pa-dim:0.15;--pa-lit:0.21}
+.pa-logo-low .pa-mark{color:#6A3FE0;--pa-dim:0.15;--pa-lit:0.21}
 .pa-logo-high{left:-103.84px;top:-64.43px;width:291.41px;height:291.41px;--pa-r:19.7px;--pa-e:0.88;--pa-i:1.14;animation-delay:-4.8s}
 .pa-logo-high .pa-sway{--pa-from:32deg;--pa-to:12deg;animation-delay:-21s}
-.pa-logo-high .pa-mark{color:#7A6CFA;--pa-dim:0.13;--pa-lit:0.18}
+.pa-logo-high .pa-mark{color:#6650EC;--pa-dim:0.12;--pa-lit:0.17}
 .pa-logo-side{left:-46.18px;top:387.3px;width:161.32px;height:161.32px;--pa-r:17.24px;--pa-e:1.29;--pa-i:0.78;animation-delay:-1.92s}
 .pa-logo-side .pa-sway{--pa-from:4deg;--pa-to:28deg;animation-delay:-18.12s}
-.pa-logo-side .pa-mark{color:#FFFFFF;--pa-dim:0.38;--pa-lit:0.72}
+.pa-logo-side .pa-mark{color:#FFFFFF;--pa-dim:0.34;--pa-lit:0.74}
 .pa-logo-main{left:56.24px;top:186.78px;width:153.51px;height:153.51px;--pa-r:8.37px;--pa-e:1.53;--pa-i:0.65;animation-delay:-0s}
 .pa-logo-main .pa-sway{--pa-from:-8deg;--pa-to:2deg;animation-delay:-16.2s}
 @keyframes pa-drift{from{transform:scaleY(var(--pa-e)) rotate(0deg) translateX(var(--pa-r)) rotate(0deg) scaleY(var(--pa-i)) rotate(var(--pa-tilt))}to{transform:scaleY(var(--pa-e)) rotate(360deg) translateX(var(--pa-r)) rotate(-360deg) scaleY(var(--pa-i)) rotate(var(--pa-tilt))}}
@@ -195,7 +195,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #FFE9
 @keyframes pa-sway{from{transform:rotate(var(--pa-from)) scale(.98)}to{transform:rotate(var(--pa-to)) scale(1.03)}}
 @keyframes pa-ribbons{from{transform:translate(-10px,16px) rotate(-5deg)}to{transform:translate(12px,-18px) rotate(6deg)}}
 @keyframes pa-pulse{0%,100%{opacity:var(--pa-dim)}50%{opacity:var(--pa-lit)}}
-@keyframes pa-wave{0%{transform:rotate(-14deg) scale(.55);opacity:0}8%{opacity:.6}18%{opacity:1}35%{opacity:.75}60%{opacity:.36}82%{opacity:.1}100%{transform:rotate(16deg) scale(4.3);opacity:0}}
+@keyframes pa-wave{0%{transform:rotate(-14deg) scale(.55);opacity:0}8%{opacity:.6}18%{opacity:1}35%{opacity:.85}60%{opacity:.5}82%{opacity:.18}100%{transform:rotate(16deg) scale(4.3);opacity:0}}
 @keyframes pa-spark{0%{transform:rotate(var(--pa-a)) translateX(48px);opacity:0}18%{opacity:1}50%{opacity:.8}100%{transform:rotate(calc(var(--pa-a) + 22deg)) translateX(var(--pa-d));opacity:0}}
 /* Reduce motion: hold the first frame */
 @media (prefers-reduced-motion:reduce){.pa-screen *{animation-play-state:paused!important}}
@@ -284,20 +284,20 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #FFE9
     <div class="pa-waves">
       <span class="pa-wave"></span>
       <span class="pa-wave pa-wave-2"></span>
-      <i class="pa-spark" style="--pa-a:0deg;--pa-d:150px;--pa-s:5px;animation-delay:-0s"></i>
-      <i class="pa-spark" style="--pa-a:137.5deg;--pa-d:213.6px;--pa-s:7px;animation-delay:-4.44s"></i>
-      <i class="pa-spark" style="--pa-a:275deg;--pa-d:157.2px;--pa-s:4px;animation-delay:-8.88s"></i>
-      <i class="pa-spark" style="--pa-a:52.5deg;--pa-d:220.8px;--pa-s:8px;animation-delay:-1.32s"></i>
-      <i class="pa-spark" style="--pa-a:190deg;--pa-d:164.4px;--pa-s:6px;animation-delay:-5.76s"></i>
-      <i class="pa-spark" style="--pa-a:327.5deg;--pa-d:228px;--pa-s:5px;animation-delay:-10.2s"></i>
-      <i class="pa-spark" style="--pa-a:105deg;--pa-d:171.6px;--pa-s:7px;animation-delay:-2.64s"></i>
-      <i class="pa-spark" style="--pa-a:242.5deg;--pa-d:235.2px;--pa-s:4px;animation-delay:-7.08s"></i>
-      <i class="pa-spark" style="--pa-a:20deg;--pa-d:178.8px;--pa-s:8px;animation-delay:-11.52s"></i>
-      <i class="pa-spark" style="--pa-a:157.5deg;--pa-d:242.4px;--pa-s:6px;animation-delay:-3.96s"></i>
-      <i class="pa-spark" style="--pa-a:295deg;--pa-d:186px;--pa-s:5px;animation-delay:-8.4s"></i>
-      <i class="pa-spark" style="--pa-a:72.5deg;--pa-d:249.6px;--pa-s:7px;animation-delay:-0.84s"></i>
-      <i class="pa-spark" style="--pa-a:210deg;--pa-d:193.2px;--pa-s:4px;animation-delay:-5.28s"></i>
-      <i class="pa-spark" style="--pa-a:347.5deg;--pa-d:256.8px;--pa-s:8px;animation-delay:-9.72s"></i>
+      <i class="pa-spark" style="--pa-a:0deg;--pa-d:150px;--pa-s:6px;animation-delay:-0s"></i>
+      <i class="pa-spark" style="--pa-a:137.5deg;--pa-d:213.6px;--pa-s:9px;animation-delay:-2.96s"></i>
+      <i class="pa-spark" style="--pa-a:275deg;--pa-d:157.2px;--pa-s:5px;animation-delay:-5.92s"></i>
+      <i class="pa-spark" style="--pa-a:52.5deg;--pa-d:220.8px;--pa-s:10px;animation-delay:-0.88s"></i>
+      <i class="pa-spark" style="--pa-a:190deg;--pa-d:164.4px;--pa-s:7px;animation-delay:-3.84s"></i>
+      <i class="pa-spark" style="--pa-a:327.5deg;--pa-d:228px;--pa-s:6px;animation-delay:-6.8s"></i>
+      <i class="pa-spark" style="--pa-a:105deg;--pa-d:171.6px;--pa-s:9px;animation-delay:-1.76s"></i>
+      <i class="pa-spark" style="--pa-a:242.5deg;--pa-d:235.2px;--pa-s:5px;animation-delay:-4.72s"></i>
+      <i class="pa-spark" style="--pa-a:20deg;--pa-d:178.8px;--pa-s:10px;animation-delay:-7.68s"></i>
+      <i class="pa-spark" style="--pa-a:157.5deg;--pa-d:242.4px;--pa-s:7px;animation-delay:-2.64s"></i>
+      <i class="pa-spark" style="--pa-a:295deg;--pa-d:186px;--pa-s:6px;animation-delay:-5.6s"></i>
+      <i class="pa-spark" style="--pa-a:72.5deg;--pa-d:249.6px;--pa-s:9px;animation-delay:-0.56s"></i>
+      <i class="pa-spark" style="--pa-a:210deg;--pa-d:193.2px;--pa-s:5px;animation-delay:-3.52s"></i>
+      <i class="pa-spark" style="--pa-a:347.5deg;--pa-d:256.8px;--pa-s:10px;animation-delay:-6.48s"></i>
     </div>
     <div class="pa-logo pa-logo-low"><div class="pa-sway"><svg class="pa-mark pa-pulse"><use href="#pa-mark"/></svg></div></div>
     <div class="pa-logo pa-logo-high"><div class="pa-sway"><svg class="pa-mark pa-pulse"><use href="#pa-mark"/></svg></div></div>

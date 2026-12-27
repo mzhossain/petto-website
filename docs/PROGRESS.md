@@ -110,3 +110,12 @@ Replaces the fade and text placement notes in the WEB-2 section above.
 ### Not verified
 - No real phone, Safari/iOS or Firefox.
 - No "UI task checklist" section exists in `CLAUDE.md`.
+
+## WEB-4: new version of the hero phone animation (2026-12-27)
+
+- `public/index.html`: `pa-` CSS and `.pa-screen` markup replaced with the new `petto-website-source/phone/petto-phone-screen.html`.
+- Differences from WEB-3: stronger colours, shorter animation durations, larger sparks, adjusted blob sizes and logo shadow (blur 5.5px to 6px).
+- Kept: 37px radius, pausing (`.still`, `.tab-hidden`), reduced motion, frame and movement. aria-label unchanged (same content, English only).
+- Only transform and opacity are animated. One filter (the logo shadow blur, as before). Nothing external.
+- Code check only: new CSS and markup appear once each, no duplicate or unused `pa-` keyframes. Not tested in a browser or for performance (as asked).
+- No "UI task checklist" section exists in `CLAUDE.md`.
