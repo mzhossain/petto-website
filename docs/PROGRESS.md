@@ -136,3 +136,12 @@ Replaces the fade and text placement notes in the WEB-2 section above.
 - `/help/`: "How do I sign up? Download the app..." and "Choose Vet when you sign up" (describe the app, not yet downloadable).
 - Vet steps "Sign up as a vet" (`vs1t`); `/app/` lead "from your first sign-up"; privacy page mentions sign-up codes.
 - Seen while searching: home Q&A answer `a4` shows the placeholder "[ANSWER: Android first; iPhone plans to confirm]" in all three languages, on the live site too.
+
+## WEB-6: screen tour slider on /app/ (2026-12-27)
+
+- `public/app/index.html`: the tour is a slider with previous/next buttons (48px; beside the heading, below the slider up to 640px), progress bar, hidden scrollbar, `scroll-padding` so the first phone lines up with the heading. "Scroll sideways" text removed.
+- `public/assets/js/inner.js`: button states, progress, arrow keys, mouse drag (snap off until the release glide stops), no smooth motion with reduced motion. Touch is native. No libraries.
+- "Download Petto" buttons are now the plain label "Coming soon to Android": 404, app, features, help, vets (hero and footer), and the home vets section (translated; `vCta` removed).
+- Not changed: the home hero "Download now" button (same problem, different label), "Get early access" header buttons on inner pages, the "01 Download Petto" step heading.
+- Code check only; not tried in a browser. No "UI task checklist" section exists in `CLAUDE.md`.
+- Committed after approval.
