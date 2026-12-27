@@ -136,6 +136,9 @@
     if (history.replaceState) history.replaceState(null, '', '#' + id);
   }, true);
 
+  /* Menu links that leave the page: close it, so Back does not return to an open menu. */
+  document.querySelector('.m-sheet a[href="/app/"]').addEventListener('click', function () { state.menu = false; paintRoot(); });
+
   /* ================= hero: grid switch + photo tiles ================= */
   var PHOTOS = ['8db092cfb368f2fc8b9492edcdfc5ef7', '43df0ef579ed993b294956ec24b4b7e4', 'f5d5825a480968321e638b87cf7bdd4c', '8a4c8562af639ade62f71825a9521de7', 'a6240391bb11317cc841d6551294b9a8', '422ba6fed55ff3dd4697427292665f1f', '0414acde033e5babbb106d82b189339e', '436fa4296086508599077f9f3d6a089d', '25a5d1522a40534b9aee50882345dae3', 'bfb0507f93793f5f401d6d9e9953542a', '8196464a7cf34eaaa4a86ca0c29c5dd3', '382d4e3cc8d182e4c59ac416506c2680', '7183eae8b06dbb6e360fb76e75f7dc32', 'eb169b8efa9d71bea559c829f9a5baf4', '305fb14b3ff4386666a0909f8754c622', '107865c297dae9065a7c2e3215285d90', '70e2fba2a877b530c657f3caed03a58d', '0ad87db5e27a36fd158425e06d13d386', '412e3cf4aaf183c3b27a46dc38ccd59a', '9602ebc06d1fc0aefaed85d93451f89e', 'c86c420a72a04611e659590996ce4e8e', '7badd34146384c157d3cf0fa406a8053', '4348778dfed1bf678a547bbd898465ca', 'e2f9dc660cc39a1991c19ae4b001ad79', 'ab7624e16672b2a9b387bf76682b4008', '4d0466ba663eb14f095288d13d45424e', 'd4be2e0729ff5d6f77a79a721afffc47', '1b75c26992ce327417e35271990fa59e', '1fdd31a1dd8b6ab505f2a5d6bc3d57a5', '9d82d0cb354bc4c18860c26f418749df'];
   var INFO = [['Mishti', 'Cat · Dhaka'], ['Bagha', 'Dog · Cox’s Bazar'], ['Simba', 'Cat · Mirpur'], ['Bhulu', 'Dog · Sylhet'], ['Pinky', 'Cat · Uttara'], ['Tuni', 'Rabbit · Gulshan'], ['Raja', 'Dog · Rajshahi'], ['Lali', 'Cat · Banani'], ['Mithu', 'Parrot · Khulna'], ['Kalo', 'Cat · Dhanmondi'], ['Biscuit', 'Dog · Chattogram'], ['Rani', 'Cat · Bogura'], ['Coco', 'Dog · Gazipur'], ['Jerry', 'Cat · Mohammadpur'], ['Chotu', 'Hamster · Feni'], ['Moti', 'Dog · Rangpur'], ['Kitty', 'Cat · Bashundhara'], ['Tushar', 'Dog · Uttara'], ['Fuchka', 'Cat · Mymensingh'], ['Ghoti', 'Rabbit · Barishal'], ['Babu', 'Dog · Cumilla'], ['Pakhi', 'Cat · Jashore'], ['Doodle', 'Dog · Narayanganj'], ['Shona', 'Cat · Tangail'], ['Lalu', 'Macaw · Sylhet'], ['Bijli', 'Dog · Khulna'], ['Golu', 'Cat · Mirpur'], ['Tiger', 'Dog · Bogura'], ['Puchi', 'Kitten · Dhaka'], ['Bunny', 'Rabbit · Rajshahi']];
@@ -394,8 +397,6 @@
     if (!b) return;
     state.pick = +b.getAttribute('data-pick'); paintPicks();
   });
-  /* There is no sign-up service behind this form yet, so it does not submit anywhere. */
-  $('joinForm').addEventListener('submit', function (e) { e.preventDefault(); });
 
   /* ================= scroll-linked values: hero drift, --c (cards), --f (footer) ================= */
   var raf = 0, ioP = 0, scrolling = false, stopTimer = 0;

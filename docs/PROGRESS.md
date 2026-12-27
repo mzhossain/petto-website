@@ -123,3 +123,16 @@ Replaces the fade and text placement notes in the WEB-2 section above.
 ## Hero grid toggle removed (2026-12-27)
 - The Masonry/Squares switch is gone from `public/index.html` and `main.js`; tiles are always Masonry. The Squares layout code and the `grid*` strings remain, unused.
 - Code check only, no browser test by Claude.
+
+## WEB-5: "See the app" instead of early access (2026-12-27)
+
+- Home page: nav and menu buttons say "See the app" and link to `/app/`; footer right column is "Coming soon to Android" with one button. Email form, its handler and the `eaP`, `email`, `notify` strings removed; `soonH`, `soonP` added (en/bn/ar).
+- The menu closes when its button is used.
+- Code check only, no browser test by Claude. Layout in themes, Arabic and phone width not looked at.
+
+### Other early access / sign-up wording (not changed)
+- "Get early access" buttons to `/#join` in the header of: 404, app, child-safety, delete-account, features, guidelines, help, privacy, terms, vets. The one on `/app/` now sends people in a circle.
+- "Download now" / "Download Petto" buttons lead to `#join` (home hero and vets section; bottom of 404, app, features, help, vets), where there is nothing to download.
+- `/help/`: "How do I sign up? Download the app..." and "Choose Vet when you sign up" (describe the app, not yet downloadable).
+- Vet steps "Sign up as a vet" (`vs1t`); `/app/` lead "from your first sign-up"; privacy page mentions sign-up codes.
+- Seen while searching: home Q&A answer `a4` shows the placeholder "[ANSWER: Android first; iPhone plans to confirm]" in all three languages, on the live site too.
