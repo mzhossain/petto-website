@@ -145,3 +145,45 @@ Replaces the fade and text placement notes in the WEB-2 section above.
 - Not changed: the home hero "Download now" button (same problem, different label), "Get early access" header buttons on inner pages, the "01 Download Petto" step heading.
 - Code check only; not tried in a browser. No "UI task checklist" section exists in `CLAUDE.md`.
 - Committed after approval.
+
+## WEB-7: real app screenshots in the phone screens (2026-12-31)
+
+### Changes
+- `public/assets/img/screens/`: nine WebP files, 720px wide, quality 82, 28-78 KB.
+- `public/assets/css/brand.css`: shared `.phone.shot` / `.shot-img` (frame takes the screenshot's shape).
+- `public/app/index.html`: all 9 tour screens.
+- `public/index.html`: Home, Pet profiles and Find a vet steps. `#appPhone` is 590px tall (was 580).
+- `public/features/index.html`: profiles (03), vets (07), feed (05), adopt (08).
+- `public/assets/js/main.js`: the phone is scaled, never shortened (`--ph` removed); hidden screens get `aria-hidden`.
+- `public/assets/js/petto-text.js`: alt text in en/bn/ar. `/app/` and `/features/` are English only.
+- `screens-source/` is in `.gitignore` and staged for removal from tracking.
+
+### Left code-drawn
+- Home phone steps 4 (Vet profiles) and 5 (Messages): no screenshot shows them.
+- Features "Lost & Found": screenshot 05 could serve, but it is already used for The feed on the same page.
+- Features "Help": no screenshot shows a help request.
+- Hero animation: not touched.
+
+### Text that the screenshots do not show (not changed)
+| Where | Text | Screenshot |
+|---|---|---|
+| /app/ Welcome | Choose pet owner or vet | Create account / log in only |
+| /app/ Home; home step 1 | vets nearby | Recent posts, a Find a vet button, no vets |
+| /app/ Pet profile; home step 2 | vaccines, allergies, private health notes | Photo, breed, age, gender, bio |
+| /app/ Add a pet | basics, photos, health | Step 1 (Basics) of 3 only |
+| /app/ The feed | from your district; "Moments" | "Posts from everywhere"; filter is "Activity" |
+| /app/ Find a vet; home step 3; features | by district (and area) | Distance radius, Nearby / All vets |
+| /app/ Library | saved and liked | Liked only |
+| /features/ Pet profiles | main pet, vaccines, primary vet, privacy | Not visible |
+| /features/ Adoption | vaccines, neutering, temperament | Not visible |
+
+### Other
+- The screenshots have no status bar and no bottom tab bar, only blank space at the top. Nothing is cropped from them.
+- Screenshots are light theme and English, also on the dark, Bangla and Arabic pages.
+- `screens-source/` was committed and pushed in `8b49176`, before this task's instruction. The repository is public; removing it from tracking does not remove it from history.
+
+### Checked (headless Edge, `wrangler dev`)
+390x844, 360x640, 1440x900; home also in Arabic. No console errors, broken images or sideways overflow; screen ratio 0.462 everywhere.
+
+### Not verified
+Real phone, Safari/iOS, Firefox, light theme, Bangla layout, touch and mouse dragging of the tour. No "UI task checklist" section exists in `CLAUDE.md`.

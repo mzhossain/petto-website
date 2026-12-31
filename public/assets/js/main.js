@@ -333,23 +333,22 @@
     });
     Array.prototype.forEach.call(document.querySelectorAll('[data-scr]'), function (sc) {
       var i = +sc.getAttribute('data-scr'), on = i === state.step;
+      sc.setAttribute('aria-hidden', on ? 'false' : 'true');
       sc.style.opacity = on ? 1 : 0; sc.style.transform = 'translateY(' + (on ? 0 : (i < state.step ? -40 : 40)) + 'px) scale(' + (on ? 1 : 0.96) + ')';
     });
     $('appGlow').style.background = 'radial-gradient(closest-side, ' + TINTS[state.step] + ', transparent)';
-    $('appPhone').setAttribute('aria-label', 'Petto app screen: ' + L['st' + state.step]);
   }
 
   /* Phones: size the mockup to the room left between the title and the steps (--ps). */
   function fitAppPhone() {
     var pin = els.appPin;
     if (!pin) return;
-    if (!window.matchMedia('(max-width: 640px)').matches) { pin.style.removeProperty('--ps'); pin.style.removeProperty('--ph'); return; }
+    if (!window.matchMedia('(max-width: 640px)').matches) { pin.style.removeProperty('--ps'); return; }
     var h2 = pin.querySelector('.app-copy h2'), row = pin.querySelector('.app-row');
     var room = pin.clientHeight - h2.offsetHeight - $('steps').offsetHeight - 44; /* row padding and gaps */
-    /* The frame may be as short as 500px (every screen still fits), so its content can be drawn larger. */
-    var s = Math.max(0.56, Math.min(room / 500, (row.clientWidth - 40) / 280, 1.35));
+    /* The frame is always 590px tall (the screenshots' shape), so it is only scaled, never shortened. */
+    var s = Math.max(0.48, Math.min(room / 590, (row.clientWidth - 40) / 280, 1.35));
     pin.style.setProperty('--ps', s.toFixed(3));
-    pin.style.setProperty('--ph', Math.round(Math.max(500, Math.min(580, room / s))) + 'px');
   }
 
   /* ================= Q&A accordion ================= */
