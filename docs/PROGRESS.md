@@ -187,3 +187,36 @@ Replaces the fade and text placement notes in the WEB-2 section above.
 
 ### Not verified
 Real phone, Safari/iOS, Firefox, light theme, Bangla layout, touch and mouse dragging of the tour. No "UI task checklist" section exists in `CLAUDE.md`.
+
+## WEB-7C and WEB-7D: light/dark screens, missing screens, new offer slides (2026-12-31)
+
+Committed and pushed on the user's instruction in chat.
+
+### App screens
+- 24 WebP files in `public/assets/img/screens/` (720px, quality 82, `-dark` pairs). Each phone holds a light and a dark `<img>`; `brand.css` shows the one matching `data-theme`. Both are lazy, so the hidden one is not downloaded until the theme is switched.
+- Added vet profile, messages and chat: `/app/` tour (after Find a vet) and home "Scroll through Petto" (now six steps, section 4000px).
+- Messages (1080x2460) and chat (1080x2400) are taller than the others: same frame height, slightly narrower, so the tab bar and message box are not cut.
+- Replaced the drawn vet cards on the home vets section and `/vets/`. Features: Lost & Found uses 05 (same image as The feed), Help uses 06.
+- "Coming soon" removed from Messages; `/features/` "Coming next" now lists vet bookings only.
+
+### Offer slides
+- 16 WebP files: desktop 162-268KB, phone 101-119KB (quality 85-88). URLs carry `?v=2`.
+- `--paper`, `--ink`, `--ink2` moved from inline styles to CSS, per theme (and phone width). Lowest measured text contrast 4.9:1.
+- Card 4 alt text rewritten in en, bn, ar.
+- Layout changes: card 3 on phones puts the text below the whole picture; card 3 at 1001-1200px shifts the image and lifts the text; cards 1 and 3 narrow the text above 1200px; card 1 heading is 60px at 1201-1300px.
+
+### Not changed
+- Hero animation; the home feed demo (`#feed`), which is an interactive component, not an app screenshot.
+- Privacy and delete-account pages still say messages can include photos and files (legal disclosure).
+- Earlier list of page text the screenshots do not show (owner/vet choice, vets nearby, health details, district search).
+
+### Known limits
+- Card 1: the right-hand polaroids are partly cropped on some widths (about 1001-1280px) and at 768px.
+- Card 3 at 641-1000px: the lamp, cat and house are cropped out.
+- Right after a theme switch, the other image downloads, so a phone or card can be briefly blank on a slow connection.
+
+### Checked (headless Edge, `wrangler dev`)
+Both themes; screens at 360, 390, 1440; offer cards at 360-1920 (11 widths), plus ar and bn. No console errors or sideways overflow; only the current theme's images load; switching needs no reload.
+
+### Not verified
+Real phone, Safari/iOS, Firefox, touch. Banding and blur were judged on scaled screenshots only. No "UI task checklist" section exists in `CLAUDE.md`.

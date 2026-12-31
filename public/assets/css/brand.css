@@ -19,5 +19,6 @@
 /* the logo is a link in the header: no underline */
 a[aria-label="Petto home"]{text-decoration:none}
 /* Screenshot phones: shared by the home, app and features pages. The frame takes the screenshot's shape. */
+.pg[data-theme=light] .shot-dark,.pg:not([data-theme=light]) .shot-light{display:none}
 .phone.shot{height:auto;margin-inline:auto}
-.shot-img{display:block;width:100%;height:auto;aspect-ratio:720/1560;object-fit:cover;object-position:top}
+.shot-img{display:block;width:100%;height:auto;object-fit:cover;object-position:top}

@@ -311,11 +311,11 @@
   });
 
   /* ================= "Inside the app": pinned steps + phone screens ================= */
-  var TINTS = ['rgba(201,184,255,.32)', 'rgba(201,184,255,.32)', 'rgba(168,240,209,.30)', 'rgba(255,233,138,.26)', 'rgba(181,216,255,.32)'];
-  var ACCENT = ['var(--t-lav)', 'var(--t-lav)', 'var(--t-mint)', 'var(--t-butter)', 'var(--t-sky)'];
-  var BN_NUM = ['০১', '০২', '০৩', '০৪', '০৫'];
+  var TINTS = ['rgba(201,184,255,.32)', 'rgba(201,184,255,.32)', 'rgba(168,240,209,.30)', 'rgba(255,233,138,.26)', 'rgba(181,216,255,.32)', 'rgba(255,184,218,.28)'];
+  var ACCENT = ['var(--t-lav)', 'var(--t-lav)', 'var(--t-mint)', 'var(--t-butter)', 'var(--t-sky)', 'var(--t-pink)'];
+  var BN_NUM = ['০১', '০২', '০৩', '০৪', '০৫', '০৬'];
   function buildSteps() {
-    $('steps').innerHTML = [0, 1, 2, 3, 4].map(function (i) {
+    $('steps').innerHTML = [0, 1, 2, 3, 4, 5].map(function (i) {
       return '<li class="step" style="display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding: 12px 0">' +
         '<span class="s-num" style="font: 600 14px \'Inter\', sans-serif; padding-top: 6px">' + (state.lang === 'bn' ? BN_NUM[i] : '0' + (i + 1)) + '</span>' +
         '<div><div class="hd" style="font-size: 26px">' + esc(L['st' + i]) + '</div><div class="step-body" style="color: var(--muted); font-size: 16px; line-height: 1.55; margin-top: 6px; max-width: 400px">' + esc(L['sb' + i]) + '</div>' +
@@ -325,7 +325,7 @@
   function paintSteps() {
     var s = appProgress;
     Array.prototype.forEach.call($('steps').children, function (li, i) {
-      var on = i === state.step, local = Math.min(1, Math.max(0, s * 5 - i)), color = on ? ACCENT[i] : 'var(--quiet)';
+      var on = i === state.step, local = Math.min(1, Math.max(0, s * 6 - i)), color = on ? ACCENT[i] : 'var(--quiet)';
       li.setAttribute('data-on', on ? 'true' : 'false');
       li.style.opacity = on ? 1 : 0.32; li.style.transform = 'translateX(' + (on ? 0 : -6) + 'px)';
       li.querySelector('.s-num').style.color = color;
@@ -336,6 +336,7 @@
       sc.setAttribute('aria-hidden', on ? 'false' : 'true');
       sc.style.opacity = on ? 1 : 0; sc.style.transform = 'translateY(' + (on ? 0 : (i < state.step ? -40 : 40)) + 'px) scale(' + (on ? 1 : 0.96) + ')';
     });
+    $('appPhone').setAttribute('data-step', state.step);
     $('appGlow').style.background = 'radial-gradient(closest-side, ' + TINTS[state.step] + ', transparent)';
   }
 
@@ -431,7 +432,7 @@
       }
     }
     var span = rApp ? rApp.height - pinH : 0;
-    var s = span > 0 ? Math.min(1, Math.max(0, -rApp.top / span)) : 0, step = Math.min(4, Math.floor(s * 5));
+    var s = span > 0 ? Math.min(1, Math.max(0, -rApp.top / span)) : 0, step = Math.min(5, Math.floor(s * 6));
     var changed = Math.abs(s - appProgress) > 0.002;
     appProgress = s;
     if (step !== state.step) { state.step = step; paintSteps(); } else if (changed) paintSteps();
